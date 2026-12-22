@@ -170,8 +170,8 @@ function step(){
   render(v,d,k,health);
 }
 function probs(k){
-  const p={normal:1-k*0.96,clog:0,leak:0,load:0,fan:0};
-  if(S!=='normal'){p[S]=k*0.96;}
+  const q=S==='normal'?0:0.96*(1-Math.exp(-4*k));const p={normal:1-q,clog:0,leak:0,load:0,fan:0};
+  if(S!=='normal'){p[S]=q;}
   const out=CAUSES.map(([id,n])=>[id,n,p[id]]);return out;
 }
 function render(v,d,k,health){
