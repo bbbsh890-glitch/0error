@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0ERROR | 바이오·제약 공장 설비 예지보전</title>
+<meta name="claude:search" content="바이오·제약 공장 설비 예지보전 SaaS 0ERROR의 상세페이지입니다. 공장 사진 위 진단 카드, 배치 실패 도미노 도식, 데이터 흐름도와 휴대폰 알림, 바이오 공정 지도, 대시보드, 경쟁 포지셔닝, 도입 과정과 질문으로 구성됩니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--teal:#0b8f86;--mint:#38e0cf;--teal2:#e6f6f4;--ink:#0e1a20;--mute:#56656c;--line:#dfe7e9;--red:#ff4a3d;--bg:#f7fafa;--soft:#eef3f4;--steel:#8a979d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.035em;line-height:1.24;font-weight:800}
+h2{font-size:clamp(30px,4.6vw,48px)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:112px 0}
+.c{text-align:center}
+.sub{color:var(--mute);font-size:clamp(17px,2vw,20px);margin-top:16px}
+.pill{display:inline-block;background:var(--teal);color:#fff;font-weight:700;font-size:15px;padding:8px 18px;border-radius:999px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;font-size:18px;text-decoration:none;transition:transform .2s}
+.btn.t{background:var(--teal)}.btn:hover{transform:translateY(-2px)}
+.btn.big{min-height:64px;padding:0 44px;font-size:20px;margin-top:32px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.dark{background:#071219;color:#fff}.dark .sub{color:#a9b8bf}
+.mint{color:var(--mint)}
+.src{font-size:13px;color:#7c8a92;margin-top:18px}
+.note{font-size:13px;color:#7c8a92;margin-top:18px}
+svg{stroke-linecap:round;stroke-linejoin:round}
+
+/* pain cards */
+.pcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:56px}
+@media(max-width:860px){.pcards{grid-template-columns:minmax(0,1fr)}}
+.pcard{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px -30px rgba(14,26,32,.35)}
+.pcard .ph{height:220px;background:center/cover;position:relative;filter:saturate(.8)}
+.pcard .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,18,25,.55),transparent 60%)}
+.chip{position:absolute;left:16px;bottom:16px;z-index:1;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--red)}.chip i.y{background:#f5a524}.chip i.g{background:var(--steel)}
+.chip.red{background:var(--red);color:#fff}.chip.red i{background:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.pcard h3{font-size:21px;letter-spacing:-.02em;padding:24px 26px 0}
+.pcard p{color:var(--mute);font-size:16px;padding:10px 26px 28px}
+
+/* chain */
+.chain-sec h2{margin-bottom:56px}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;position:relative}
+@media(max-width:860px){.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.chain::before{content:"";position:absolute;left:12%;right:12%;top:52px;border-top:2px dashed rgba(255,255,255,.2)}
+@media(max-width:860px){.chain::before{display:none}}
+.node{position:relative;text-align:center;padding:0 6px}
+.node svg{width:104px;height:104px;padding:26px;border-radius:50%;background:#0f1f28;border:2px solid #23363f;fill:none;stroke:#7c8f98;stroke-width:2.4;transition:all .5s;position:relative;z-index:1}
+.node b{display:block;font-size:19px;margin-top:16px}
+.node span{color:#93a5ad;font-size:15px}
+.chain.bad .node.on svg{background:#3a1210;border-color:var(--red);stroke:#ff8a80;box-shadow:0 0 30px rgba(255,74,61,.45)}
+.chain.bad .node.on b{color:#ff9d95}
+.chain.good .node svg{background:#0c2b2b;border-color:var(--mint);stroke:var(--mint);box-shadow:0 0 30px rgba(56,224,207,.3)}
+.chain.good::before{border-color:rgba(56,224,207,.5)}
+.stats3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:80px;border-top:1px solid #23363f;border-bottom:1px solid #23363f}
+@media(max-width:760px){.stats3{grid-template-columns:minmax(0,1fr)}}
+.stats3 div{padding:36px 20px;text-align:center;border-right:1px solid #23363f}.stats3 div:last-child{border:0}
+.stats3 b{font-size:clamp(52px,7vw,80px);font-weight:900;letter-spacing:-.04em;color:#ff7a70;line-height:1}
+.stats3 em{font-style:normal;font-size:22px;font-weight:800;color:#ff7a70;margin-left:4px}
+.stats3 span{display:block;color:#a9b8bf;margin-top:12px;font-size:16px}
+.turn{margin-top:110px}
+
+/* solution */
+.sol{padding:0}
+.sol-in{background:linear-gradient(135deg,#0b8f86,#0a6f69);color:#fff;border-radius:36px;padding:72px 56px;margin-top:-1px;display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center;position:relative;overflow:hidden;transform:translateY(-50px);box-shadow:0 40px 80px -40px rgba(11,143,134,.8)}
+.sol-in::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:60px solid rgba(255,255,255,.06)}
+@media(max-width:900px){.sol-in{grid-template-columns:minmax(0,1fr);padding:48px 28px}}
+.kicker{font-size:20px;font-weight:700;color:#b9fff6;margin-bottom:8px}
+.sol-in h2{font-size:clamp(24px,3vw,34px);line-height:1.4}
+.bens{display:grid;gap:14px;position:relative;z-index:1}
+.bens div{display:grid;grid-template-columns:48px 1fr;column-gap:16px;align-items:center;background:rgba(255,255,255,.1);border-radius:18px;padding:18px 20px}
+.bens svg{grid-row:span 2;width:48px;height:48px;fill:none;stroke:#fff;stroke-width:2.4}
+.bens b{font-size:21px}.bens span{color:#d4f5f1;font-size:15px}
+
+/* how */
+.how{padding-top:70px}
+.flowmap{display:grid;grid-template-columns:1fr 110px 1fr 110px 260px;align-items:center;margin-top:64px}
+@media(max-width:1000px){.flowmap{grid-template-columns:minmax(0,1fr);gap:28px;justify-items:center}.wires{display:none}}
+.srcs{display:grid;gap:16px;width:100%}
+.sys{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px -20px rgba(14,26,32,.3)}
+.sys svg{width:36px;height:36px;flex:none;fill:none;stroke:var(--teal);stroke-width:2}
+.sys b{display:block;font-size:17px}.sys span{color:var(--mute);font-size:14px}
+.wires{width:100%;height:300px;fill:none;stroke:var(--teal);stroke-width:2.5;stroke-dasharray:6 8;animation:flow 1.2s linear infinite}
+.wires.w2{height:300px}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.core{position:relative;display:grid;justify-items:center}
+.corein{width:170px;height:170px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#1bb3a6,#07524d);color:#fff;display:grid;place-content:center;text-align:center;position:relative;z-index:1;box-shadow:0 20px 50px -10px rgba(11,143,134,.6)}
+.corein b{font-size:28px;font-weight:900;letter-spacing:-.02em}.corein span{color:#c9fff8;font-size:15px}
+.ring{position:absolute;top:0;width:170px;height:170px;border-radius:50%;border:2px solid var(--mint);animation:pulse 2.4s ease-out infinite}
+.ring.r2{animation-delay:1.2s}
+@keyframes pulse{from{transform:scale(1);opacity:.7}to{transform:scale(1.6);opacity:0}}
+.core ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:8px;text-align:center}
+.core li{background:var(--teal2);color:var(--teal);font-weight:700;font-size:14px;border-radius:999px;padding:6px 14px}
+.phone{width:260px;height:520px;border-radius:44px;background:#0e1a20;padding:12px;box-shadow:0 40px 80px -30px rgba(14,26,32,.6);transform:rotate(3deg)}
+.scr{height:100%;border-radius:34px;background:linear-gradient(180deg,#dfeeed,#f7fafa);padding:16px 14px;position:relative}
+.ptop{text-align:center;font-weight:700;font-size:13px;color:var(--ink);margin-bottom:60px}
+.msg{background:#fff;border-radius:20px;padding:16px;box-shadow:0 14px 30px -14px rgba(14,26,32,.35);animation:drop 1s .3s both}
+@keyframes drop{from{transform:translateY(-30px);opacity:0}}
+.mh{display:flex;align-items:center;gap:8px;font-size:13px}.mh small{margin-left:auto;color:var(--steel)}
+.mh .dot{width:22px;height:22px;border-radius:7px;background:var(--teal)}
+.mt{margin-top:10px;font-size:15px;line-height:1.4}.mt strong{color:#e0392d;font-size:18px}
+.msg svg{width:100%;margin:8px 0}.msg .cl{stroke:var(--teal);stroke-dasharray:4 4;stroke-width:1.5}.msg .ln{fill:none;stroke:var(--red);stroke-width:3}
+.ms{font-size:12.5px;color:var(--mute);line-height:1.5}
+.mb{margin-top:12px;background:var(--teal);color:#fff;text-align:center;font-weight:700;font-size:14px;border-radius:10px;padding:9px}
+
+/* process */
+.proc{background:#fff}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:60px;position:relative}
+@media(max-width:900px){.stages{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.stages{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--bg);border-radius:26px;padding:30px 24px;position:relative}
+.stage:not(:last-child)::after{content:"";position:absolute;right:-14px;top:70px;width:10px;height:10px;border-top:3px solid var(--teal);border-right:3px solid var(--teal);transform:rotate(45deg)}
+@media(max-width:900px){.stage::after{display:none}}
+.stage svg{width:88px;height:88px;fill:#fff;stroke:var(--teal);stroke-width:2.4;background:var(--teal2);border-radius:22px;padding:4px}
+.stage small{display:block;margin-top:20px;color:var(--teal);font-weight:800;font-size:15px}
+.stage b{display:block;font-size:21px;letter-spacing:-.02em;margin-top:2px}
+.eq{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.eq span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+
+/* product */
+.prod2{overflow:hidden}
+.stage3d{position:relative;margin:60px auto 0;max-width:1000px;perspective:1600px}
+.stage3d .dash{display:block;width:100%;border-radius:18px;transform:rotateX(14deg) scale(.94);transform-origin:center bottom;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);box-shadow:0 60px 120px -40px rgba(56,224,207,.35)}
+.stage3d.in .dash{transform:none}
+.callout{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:14px 18px;font-size:14px;max-width:220px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);line-height:1.45}
+.callout b{display:block;font-size:17px;color:var(--teal);margin-bottom:2px}
+.c1{left:-40px;top:16%}.c2{right:-40px;top:44%}.c3{left:8%;bottom:-30px}
+@media(max-width:1100px){.callout{position:static;max-width:none;margin-top:12px}}
+
+
+.btn.ghost{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.35);margin-left:8px}
+/* verify */
+.verify{background:linear-gradient(180deg,#071219,#0b1d24);color:#fff;padding:120px 0}
+.vg{display:grid;grid-template-columns:360px minmax(0,1fr);gap:72px;align-items:center}
+@media(max-width:900px){.vg{grid-template-columns:minmax(0,1fr);justify-items:center;gap:44px}}
+.vframe{position:relative;width:360px;max-width:100%;aspect-ratio:9/16;border-radius:32px;overflow:hidden;border:3px solid rgba(56,224,207,.6);box-shadow:0 0 0 10px rgba(56,224,207,.08),0 50px 100px -30px rgba(56,224,207,.45)}
+.vframe video{width:100%;height:100%;object-fit:cover;display:block}
+.vframe .rec{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;background:rgba(7,18,25,.75);backdrop-filter:blur(6px);color:#fff;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px}
+.vframe .rec i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+.vframe .scan{position:absolute;left:0;right:0;height:80px;background:linear-gradient(180deg,transparent,rgba(56,224,207,.25),transparent);animation:scan 3s linear infinite;pointer-events:none}
+@keyframes scan{from{top:-80px}to{top:100%}}
+.vframe .vtag{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(7,18,25,.82);backdrop-filter:blur(6px);border:1px solid rgba(56,224,207,.4);border-radius:16px;padding:12px 14px;font-size:13px;color:#c4d2d8}
+.vframe .vtag b{display:block;color:var(--mint);font-size:15px}
+.vcopy .badge2{display:inline-block;background:rgba(56,224,207,.15);color:var(--mint);font-weight:700;font-size:15px;padding:7px 16px;border-radius:999px;margin-bottom:20px}
+.vcopy h2{font-size:clamp(32px,4.4vw,50px)}
+.vcopy .sub{color:#a9b8bf}
+.vsteps{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:14px}
+.vsteps li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 20px}
+.vsteps span{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--teal);font-weight:900;font-size:18px}
+.vsteps b{display:block;font-size:18px}.vsteps p{color:#a9b8bf;font-size:15px}
+.vres{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px}
+.vres .edit{margin:0}
+@media(prefers-reduced-motion:reduce){.vframe .scan,.vframe .rec i{animation:none}}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:52px}
+@media(max-width:860px){.trust{grid-template-columns:minmax(0,1fr)}}
+.trust div{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 28px}
+.trust svg{width:48px;height:48px;fill:none;stroke:var(--teal);stroke-width:2.4;margin-bottom:16px}
+.trust b{display:block;font-size:21px;margin-bottom:8px}.trust p{color:var(--mute);font-size:16px}
+.edit{display:inline-block;margin-top:12px;font-size:13px;font-weight:700;color:#e0392d;background:#fff0ee;border-radius:6px;padding:3px 9px}
+
+/* compare */
+.cmp-sec{background:#fff}
+.cmp-grid{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;align-items:center;margin-top:56px}
+@media(max-width:960px){.cmp-grid{grid-template-columns:minmax(0,1fr)}}
+.pos svg{width:100%;font-family:inherit}
+.pos .bgq{fill:var(--bg)}.pos .ax{stroke:var(--line);stroke-width:2}
+.pos text{font-size:14px;fill:var(--mute)}
+.pos .o{fill:#fff;stroke:var(--line);stroke-width:2}
+.pos .me{fill:var(--teal)}
+.pos .lb{font-size:15px;font-weight:700;fill:var(--ink)}.pos .lb.s{font-size:12px;font-weight:500;fill:var(--mute)}
+.pos .lb.w{fill:#fff;font-size:18px}.pos .lb.w.s{font-size:12px;fill:#d4f5f1}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:16px}
+.tbl th,.tbl td{padding:16px 14px;text-align:center;border-bottom:1px solid var(--line)}
+.tbl td:first-child{text-align:left;font-weight:700}
+.tbl th{font-size:15px;color:var(--mute)}
+.tbl .me{background:var(--teal2);color:var(--teal);font-weight:800}
+.tbl th.me{background:var(--teal);color:#fff;border-radius:16px 16px 0 0}
+.tbl tr:last-child .me{border-radius:0 0 16px 16px}
+.tbl .x{color:#c2473d}
+.tbl .ok::before{content:"✓ "}
+
+/* road */
+.tline{list-style:none;padding:0;margin:60px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.tline::before{content:"";position:absolute;left:4%;right:4%;top:27px;height:3px;background:linear-gradient(90deg,var(--teal),var(--mint))}
+@media(max-width:800px){.tline{grid-template-columns:minmax(0,1fr)}.tline::before{display:none}}
+.tline li{position:relative}
+.tline span{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;font-weight:900;font-size:22px;border:6px solid var(--bg);position:relative}
+.tline b{display:block;font-size:21px;margin-top:14px}.tline p{color:var(--mute);font-size:16px}
+.price{margin-top:56px;background:var(--ink);color:#fff;border-radius:28px;padding:36px 40px;display:grid;grid-template-columns:1.2fr 1fr auto;gap:30px;align-items:center}
+@media(max-width:860px){.price{grid-template-columns:minmax(0,1fr)}}
+.pl small{color:var(--mint);font-weight:700}.pl b{display:block;font-size:28px;margin:4px 0}.pl p{color:#a9b8bf;font-size:16px}
+.price ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.price li::before{content:"✓";color:var(--mint);font-weight:800;margin-right:10px}
+
+/* faq */
+.faq{background:#fff}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:19px;padding:22px 40px 22px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:28px;color:var(--teal)}
+details[open] summary::after{content:"−"}
+details p{padding:0 0 22px;color:var(--mute)}
+
+/* final */
+.final2{position:relative;color:#fff;padding:140px 0;overflow:hidden;background:#071219}
+.final2 .bg{position:absolute;inset:0;background:center/cover;opacity:.45}
+.final2::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(7,18,25,.4),rgba(7,18,25,.9))}
+.final2 .wrap{position:relative;z-index:1}
+.final2 h2{font-size:clamp(34px,5vw,56px)}
+.final2 .sub{color:#c4d2d8}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 16px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+.bar .wrap{display:flex;gap:14px;align-items:center;justify-content:center}
+.bar span{font-weight:700}
+@media(max-width:600px){.bar span{display:none}.bar .btn{width:100%}section{padding:80px 0}}
+
+@media(prefers-reduced-motion:no-preference){
+.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.pcards .rv:nth-child(2),.stages .rv:nth-child(2),.trust .rv:nth-child(2),.tline .rv:nth-child(2){transition-delay:.12s}
+.pcards .rv:nth-child(3),.stages .rv:nth-child(3),.trust .rv:nth-child(3),.tline .rv:nth-child(3){transition-delay:.24s}
+.stages .rv:nth-child(4),.tline .rv:nth-child(4){transition-delay:.36s}
+}
+@media(prefers-reduced-motion:reduce){.wires,.ring,.msg,.chip.red i{animation:none}.stage3d .dash{transform:none}}
+
+/* hero2 */
+.hero2{position:relative;background:#06121a;color:#fff;padding:96px 0 56px;overflow:hidden}
+.bgimg{position:absolute;inset:0;background:url(factory.jpg) center/cover no-repeat;opacity:.75;filter:saturate(.85)}
+.hero2::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,26,.85) 0%,rgba(6,18,26,.45) 50%,rgba(6,18,26,.1) 100%),linear-gradient(0deg,rgba(6,18,26,.8),transparent 35%);pointer-events:none}
+.hero2 .wrap{position:relative;z-index:1}
+.h2wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center;min-height:460px}
+@media(max-width:860px){.h2wrap{grid-template-columns:minmax(0,1fr)}}
+.hero2 h1{font-size:clamp(36px,5vw,62px)}
+.hero2 .g{color:#38e0cf}
+.hero2 .lead{color:#c4d2d8;font-size:clamp(17px,2vw,20px);margin:20px 0 32px}
+.scene{position:relative;height:460px}
+.helix{position:absolute;right:8%;top:-40px;height:500px;width:auto;opacity:.22;fill:none;stroke:#38e0cf;stroke-width:4}
+.helix line{stroke-width:2.5}
+@media(max-width:860px){.scene{height:340px}}
+.tag{position:absolute;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;background:rgba(10,22,30,.78);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 16px;font-size:15px;min-width:170px}
+.tag i{width:12px;height:12px;border-radius:50%;grid-row:span 2}
+.tag b{font-size:16px}
+.tag span{grid-column:2;font-size:14px}
+.tag.ok i{background:#2fd08f;box-shadow:0 0 12px #2fd08f}
+.tag.ok span{color:#7fe6b8}
+.tag.warn{border:2px solid #ff4a3d;background:rgba(40,12,12,.9);padding:16px 20px;width:300px}
+.tag.warn i{background:#ff4a3d;box-shadow:0 0 0 0 rgba(255,74,61,.7);animation:ping 1.6s infinite}
+.tag.warn b{font-size:19px}
+.tag.warn span{color:#ff8a80;font-weight:700;font-size:16px}
+.tag.warn em{grid-column:1/3;font-style:normal;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.15);color:#ffd9d5;font-size:14px}
+.tag.warn .trend{grid-column:1/3;width:100%;height:auto;margin-top:12px;overflow:visible}
+.trend text{font-size:10px;fill:#9fb0b8}
+.trend .ct{fill:#38e0cf}
+.trend .al{stroke:#9fb0b8;stroke-dasharray:4 4;stroke-width:1}
+.trend .cl{stroke:#38e0cf;stroke-dasharray:4 4;stroke-width:1.2}
+.trend .ln{fill:none;stroke:#ff4a3d;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.trend .dot{fill:#ff4a3d}
+@media(prefers-reduced-motion:no-preference){
+.trend .ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s .6s cubic-bezier(.4,0,.2,1) forwards}
+.trend .dot{opacity:0;animation:pop .3s 2.9s forwards}
+.tag.warn{opacity:0;transform:translateY(12px);animation:rise .7s .2s forwards}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes ping{70%{box-shadow:0 0 0 14px rgba(255,74,61,0)}100%{box-shadow:0 0 0 0 rgba(255,74,61,0)}}
+.tl{display:grid;gap:10px;margin-top:40px}
+.tl .row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-radius:16px;padding:14px 18px;font-size:16px}
+.tl .row b{min-width:84px}
+.tl .old{background:rgba(255,255,255,.06);color:#9fb0b8}
+.tl .new{background:rgba(56,224,207,.14);border:1px solid rgba(56,224,207,.45)}
+.tl .new b{color:#38e0cf}
+.tl .ar{opacity:.5}
+@media(prefers-reduced-motion:reduce){.tag.warn i{animation:none}}
+
+</style>
+</head>
+<body>
+<main>
+<!-- 1. 첫 화면 : 배경 사진은 같은 폴더의 factory.jpg (없으면 어두운 배경만 보여요) -->
+<section class="hero2">
+  <div class="bgimg"></div>
+  <div class="wrap h2wrap">
+    <div class="copy">
+      <span class="pill">바이오·제약 공장 전용 예지보전</span>
+      <h1>배치가 버려지기 전에,<br><span class="g">설비가 먼저 알려요</span></h1>
+      <p class="lead">0ERROR는 바이오·제약 공장의 생산·정제·보관 설비 데이터를<br>AI가 24시간 분석해 고장 징후를 미리 찾아내요.</p>
+      <a class="btn t" href="#apply">도입 문의하기</a> <a class="btn ghost" href="#verify">▶ 실제 검증 영상 보기</a>
+    </div>
+    <div class="scene" aria-label="바이오 공장 설비 위에 0ERROR 진단 결과가 표시된 모습">
+      <svg class="helix" viewBox="0 0 200 600" aria-hidden="true"><path d="M40 0 C160 75 40 150 160 225 S40 375 160 450 S40 525 160 600" /><path d="M160 0 C40 75 160 150 40 225 S160 375 40 450 S160 525 40 600" /><g><line x1="60" x2="140" y1="37" y2="37"/><line x1="60" x2="140" y1="112" y2="112"/><line x1="60" x2="140" y1="187" y2="187"/><line x1="60" x2="140" y1="262" y2="262"/><line x1="60" x2="140" y1="337" y2="337"/><line x1="60" x2="140" y1="412" y2="412"/><line x1="60" x2="140" y1="487" y2="487"/><line x1="60" x2="140" y1="562" y2="562"/></g></svg>
+      <div class="tag ok" style="left:0;top:4%"><i></i><b>바이오리액터</b><span>가동 중, 정상</span></div>
+      <div class="tag ok" style="left:58%;top:6%"><i></i><b>주사용수 설비</b><span>정상</span></div>
+      <div class="tag warn" style="left:14%;top:30%"><i></i><b>클린룸 공조기</b><span>성능 저하 감지</span><svg class="trend" viewBox="0 0 260 90" aria-label="이상 점수가 0ERROR 주의선을 넘었지만 기존 경보선에는 닿지 않은 그래프"><line class="al" x1="0" x2="260" y1="14" y2="14"/><text x="2" y="10">기존 경보선</text><line class="cl" x1="0" x2="260" y1="46" y2="46"/><text x="2" y="42" class="ct">0ERROR 주의선</text><path class="ln" pathLength="1" d="M0 78 L30 76 L60 77 L90 73 L120 70 L150 64 L180 55 L205 47 L230 38 L255 30"/><circle class="dot" cx="255" cy="30" r="5"/></svg><em>생산 중인 배치를 지키려면 점검이 필요해요</em></div>
+      <div class="tag ok" style="left:62%;top:86%"><i></i><b>의약품 냉장 창고</b><span>정상</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tl">
+      <div class="row old"><b>지금까지</b><span>설비 고장</span><span class="ar">→</span><span>경보</span><span class="ar">→</span><span>배치 폐기·생산 중단</span></div>
+      <div class="row new"><b>0ERROR</b><span>이상 징후 감지</span><span class="ar">→</span><span>미리 알림</span><span class="ar">→</span><span>계획 정비, 생산과 품질은 그대로</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 공감 : 사진 카드 -->
+<section class="pain-sec"><div class="wrap">
+  <h2 class="c">바이오·제약 공장의 설비는<br>조용히 나빠지고 있어요</h2>
+  <p class="sub c">경보가 울리기 전까지는 아무도 모르는 문제들이에요.</p>
+  <div class="pcards">
+    <article class="pcard rv">
+      <div class="ph" style="background-image:url(pipes.jpg)"><span class="chip red"><i></i>새벽 2:14 · 온도 경보</span></div>
+      <h3>"경보가 울렸을 땐 이미 늦었어요"</h3>
+      <p>기준을 넘은 뒤에야 경보가 울려요. 그 사이 만들던 배치는 버려야 할 수 있어요.</p>
+    </article>
+    <article class="pcard rv">
+      <div class="ph" style="background-image:url(clean.jpg)"><span class="chip"><i class="y"></i>하루 3번 · 설비 순찰</span></div>
+      <h3>"사람이 일일이 돌아보며 확인해요"</h3>
+      <p>천천히 나빠지는 고장은 경보가 없어요. 결국 사람의 눈과 경험에 기대야 해요.</p>
+    </article>
+    <article class="pcard rv">
+      <div class="ph" style="background-image:url(pump.jpg)"><span class="chip"><i class="g"></i>원인 불명 · 재발</span></div>
+      <h3>"왜 고장 났는지 설명하기 어려워요"</h3>
+      <p>데이터는 쌓여 있지만 아무도 읽지 않아요. 원인을 모르면 같은 고장이 또 일어나요.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- 3. 문제의 크기 : 도미노 -->
+<section class="dark chain-sec"><div class="wrap">
+  <h2 class="c">공조기 하나가 멈추면,<br>배치 전체가 무너져요</h2>
+  <div class="chain bad" id="chainBad">
+    <div class="node"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><path d="M24 10v28M10 24h28M14 14l20 20M34 14 14 34"/></svg><b>공조기 성능 저하</b><span>아무도 모르는 사이</span></div>
+    <div class="node"><svg viewBox="0 0 48 48"><path d="M20 8h8v22a8 8 0 1 1-8 0z"/><path d="M24 22v12"/></svg><b>클린룸 환경 이탈</b><span>온도·차압이 흔들려요</span></div>
+    <div class="node"><svg viewBox="0 0 48 48"><circle cx="18" cy="20" r="7"/><circle cx="31" cy="29" r="6"/><path d="M8 40 40 8"/></svg><b>품질 이탈</b><span>제품 품질을 보장할 수 없어요</span></div>
+    <div class="node end"><svg viewBox="0 0 48 48"><path d="M10 14h28M18 14V9h12v5M14 14l2 26h16l2-26"/></svg><b>배치 폐기</b><span>생산 일정도 밀려요</span></div>
+  </div>
+  <div class="stats3">
+    <div><b data-to="100">0</b><em>만 달러+</em><span>배치 실패 1회 손실<br>약 14억 원 이상</span></div>
+    <div><b data-to="41">0</b><em>주마다</em><span>바이오 공장 평균<br>배치 실패 1회</span></div>
+    <div><b data-to="4">0</b><em>대 원인</em><span>설비 고장은 배치 실패<br>상위 4대 원인 중 하나</span></div>
+  </div>
+  <p class="src c">출처: BioProcess International, BioPlan Associates 조사 (2008)</p>
+
+  <h2 class="c turn">0ERROR는 <span class="mint">첫 번째 고리</span>에서 끊어요</h2>
+  <div class="chain good">
+    <div class="node"><svg viewBox="0 0 48 48"><path d="M6 34c6 0 6-12 12-12s6 6 12 6 6-16 12-16"/><circle cx="42" cy="12" r="3"/></svg><b>이상 징후 감지</b><span>경보 기준 닿기 전</span></div>
+    <div class="node"><svg viewBox="0 0 48 48"><rect x="14" y="6" width="20" height="36" rx="4"/><path d="M21 36h6"/><circle cx="31" cy="12" r="4"/></svg><b>담당자에게 알림</b><span>어디가, 왜</span></div>
+    <div class="node"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 18h32M16 6v8M32 6v8M17 29l5 5 9-10"/></svg><b>계획 정비</b><span>생산 멈춤 없이</span></div>
+    <div class="node end"><svg viewBox="0 0 48 48"><path d="M24 6 38 12v12c0 9-6 15-14 18-8-3-14-9-14-18V12z"/><path d="m17 24 5 5 9-10"/></svg><b>배치 지킴</b><span>생산과 품질 그대로</span></div>
+  </div>
+</div></section>
+
+<!-- 4. 해결책 한 줄 -->
+<section class="sol"><div class="wrap">
+  <div class="sol-in">
+    <div class="sol-copy">
+      <p class="kicker">0ERROR는</p>
+      <h2>공장에 이미 쌓이고 있는 설비 데이터를<br>AI가 읽어, 고장을 미리 알려 주는<br>바이오·제약 공장 전용 SaaS예요</h2>
+    </div>
+    <div class="bens">
+      <div><svg viewBox="0 0 40 40"><path d="M8 30h24M12 30V18l8-6 8 6v12"/><path d="M4 4l32 32"/></svg><b>설치 없이</b><span>센서 공사 없이 기존 데이터로 시작</span></div>
+      <div><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 11v9l6 4"/></svg><b>고장 전에</b><span>경보 기준에 닿기 전에 정비 일정</span></div>
+      <div><svg viewBox="0 0 40 40"><path d="M20 4 32 9v10c0 8-5 13-12 16-7-3-12-8-12-16V9z"/><path d="m14 20 4 4 8-8"/></svg><b>배치 그대로</b><span>생산 중단 없이 품질 지키기</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 5. 작동 방식 : 데이터 흐름 도식 -->
+<section class="how"><div class="wrap">
+  <h2 class="c">연결하고, 분석하고, 먼저 알려요</h2>
+  <p class="sub c">새 장비를 달지 않아요. 공장에 있는 시스템에서 데이터를 읽기만 해요.</p>
+  <div class="flowmap rv">
+    <div class="srcs">
+      <div class="sys"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="16" rx="3"/><path d="M12 26h8M16 22v4"/></svg><div><b>공조 관리 시스템</b><span>온도 · 습도 · 차압</span></div></div>
+      <div class="sys"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="3"/><path d="M10 10h12M10 15h12M10 20h7"/></svg><div><b>설비 제어 시스템</b><span>전력 · 유량 · 압력</span></div></div>
+      <div class="sys"><svg viewBox="0 0 32 32"><ellipse cx="16" cy="8" rx="10" ry="4"/><path d="M6 8v16c0 2 4 4 10 4s10-2 10-4V8M6 16c0 2 4 4 10 4s10-2 10-4"/></svg><div><b>데이터 기록 서버</b><span>지난 기록 전부</span></div></div>
+    </div>
+    <svg class="wires" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 50 C100 50 100 150 200 150"/><path d="M0 150 L200 150"/><path d="M0 250 C100 250 100 150 200 150"/>
+    </svg>
+    <div class="core">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="corein"><b>0ERROR</b><span>AI 분석</span></div>
+      <ul><li>설비별 정상 패턴 학습</li><li>작은 변화 감지</li><li>원인 추정</li></ul>
+    </div>
+    <svg class="wires w2" viewBox="0 0 200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150 L200 150"/></svg>
+    <div class="phone">
+      <div class="scr">
+        <div class="ptop">오전 9:02</div>
+        <div class="msg">
+          <div class="mh"><span class="dot"></span><b>0ERROR 알림</b><small>지금</small></div>
+          <p class="mt">클린룸 공조기<br><strong>필터 막힘 의심</strong></p>
+          <svg viewBox="0 0 200 60"><line x1="0" x2="200" y1="24" y2="24" class="cl"/><path d="M0 52 L40 50 L80 48 L120 40 L160 28 L196 18" class="ln"/></svg>
+          <p class="ms">팬 전력 +14%, 필터 차압 +22%<br>이번 주 안에 필터 교체를 권해요.</p>
+          <div class="mb">정비 일정 잡기</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6. 바이오 공정 지도 -->
+<section class="proc"><div class="wrap">
+  <h2 class="c">바이오·제약 공정의 핵심 설비를<br>처음부터 끝까지 지켜요</h2>
+  <div class="stages">
+    <div class="stage rv"><svg viewBox="0 0 80 80"><rect x="24" y="14" width="32" height="48" rx="10"/><path d="M40 6v8M24 34h32"/><circle cx="34" cy="46" r="3"/><circle cx="45" cy="52" r="2.5"/><circle cx="44" cy="42" r="2"/><path d="M30 62v10M50 62v10"/></svg><small>생산</small><b>원료를 반응·배양해요</b><div class="eq"><span>바이오리액터</span><span>반응기</span><span>공정 공조기</span></div></div>
+    <div class="stage rv"><svg viewBox="0 0 80 80"><rect x="30" y="8" width="20" height="60" rx="6"/><path d="M30 24h20M30 36h20M30 48h20"/><path d="M40 68v6M16 40h14M50 40h14"/></svg><small>정제</small><b>원하는 성분만 걸러요</b><div class="eq"><span>크로마토그래피</span><span>주사용수 설비</span><span>순수 설비</span></div></div>
+    <div class="stage rv"><svg viewBox="0 0 80 80"><rect x="14" y="14" width="52" height="52" rx="8"/><path d="M14 30h52"/><path d="M28 42h4v12h-4zM38 42h4v12h-4zM48 42h4v12h-4z"/><path d="M40 20l3 4M40 20l-3 4"/></svg><small>제형 · 충전</small><b>정제·주사제로 만들어요</b><div class="eq"><span>타정기</span><span>동결건조기</span><span>무균 충전실 공조</span></div></div>
+    <div class="stage rv"><svg viewBox="0 0 80 80"><rect x="18" y="8" width="44" height="64" rx="6"/><path d="M18 36h44M54 18v10M54 46v12"/><path d="M34 20l4 4 4-4M38 24v-8"/></svg><small>보관</small><b>안전하게 지켜요</b><div class="eq"><span>의약품 냉장 창고</span><span>초저온 냉동고</span><span>냉각기</span></div></div>
+  </div>
+</div></section>
+
+<!-- 7. 제품 화면 -->
+<section class="dark prod2"><div class="wrap">
+  <h2 class="c">공장 전체를 한 화면에서,<br>알림은 손안에서</h2>
+  <p class="sub c">어디를 먼저 점검해야 할지 바로 보여요.</p>
+  <div class="stage3d rv">
+    <img class="dash" src="0error-dashboard.png" alt="0ERROR 대시보드 예시 화면">
+    <div class="callout c1"><b>한 줄 요약</b>몇 대가 괜찮고 몇 대를 봐야 하는지</div>
+    <div class="callout c2"><b>쉬운 진단</b>"필터가 막히고 있어요"처럼 원인과 할 일</div>
+    <div class="callout c3"><b>경보 전 감지</b>주의선을 넘으면 경보 전에 먼저</div>
+  </div>
+  <p class="note c">예시 화면, 가상 데이터</p>
+</div></section>
+
+<!-- 8. 실제 검증 영상 -->
+<section class="verify" id="verify"><div class="wrap vg">
+  <div class="vframe rv">
+    <video src="verify.mp4" poster="verify-poster.jpg" autoplay muted loop playsinline aria-label="실제 냉각 시스템을 가동하며 데이터를 받는 시험 장면"></video>
+    <div class="scan"></div>
+    <span class="rec"><i></i>실제 시험 영상</span>
+    <div class="vtag"><b>0ERROR 모니터링 중</b>냉각 시스템 운전 데이터 수집</div>
+  </div>
+  <div class="vcopy">
+    <span class="badge2">말이 아니라, 실제로 돌려 봤어요</span>
+    <h2>실제 설비에서<br>직접 검증했어요</h2>
+    <p class="sub">시험장에서 실제 냉각 시스템을 가동하고, 그 데이터로 0ERROR의 이상 감지를 확인했어요.</p>
+    <ol class="vsteps">
+      <li><span>1</span><div><b>실제 설비 가동</b><p>시험대 위에서 냉각 시스템을 실제 운전 조건으로 돌렸어요.</p></div></li>
+      <li><span>2</span><div><b>운전 데이터 수집</b><p>온도와 냉각 상태 데이터를 실시간으로 받았어요.</p></div></li>
+      <li><span>3</span><div><b>이상 징후 감지 확인</b><p>0ERROR 모델이 정상과 다른 변화를 잡아내는지 확인했어요.</p></div></li>
+    </ol>
+    <div class="vres"><span class="edit">검증 결과 수치 넣기 (예: 경보보다 몇 분 먼저 감지)</span></div>
+  </div>
+</div></section>
+
+<!-- 9. 믿을 수 있는 이유 -->
+<section class="trust-sec"><div class="wrap">
+  <h2 class="c">왜 0ERROR를 믿을 수 있나요</h2>
+  <div class="trust">
+    <div class="rv"><svg viewBox="0 0 40 40"><path d="M6 32h28M10 32V20M18 32V12M26 32V22M34 32V8"/></svg><b>실제 설비로 검증</b><p>실제 냉각 시스템 시험에서 이상 감지를 직접 확인했어요.</p></div>
+    <div class="rv"><svg viewBox="0 0 40 40"><circle cx="14" cy="14" r="6"/><circle cx="28" cy="16" r="5"/><path d="M4 34c0-6 4-10 10-10s10 4 10 10M22 34c0-5 3-8 7-8s7 3 7 8"/></svg><b>설비를 아는 팀</b><p>설비 이상 감지 모델을 직접 만들어 본 팀이에요.</p><span class="edit">팀원 이름·전공 넣기</span></div>
+    <div class="rv"><svg viewBox="0 0 40 40"><rect x="8" y="18" width="24" height="16" rx="3"/><path d="M13 18v-5a7 7 0 0 1 14 0v5"/><circle cx="20" cy="26" r="2"/></svg><b>읽기 전용 연결</b><p>설비 제어에는 손대지 않고 기록된 데이터만 읽어요.</p></div>
+  </div>
+</div></section>
+
+<!-- 9. 경쟁력 -->
+<section class="cmp-sec"><div class="wrap">
+  <h2 class="c">왜 지금, 왜 0ERROR인가요</h2>
+  <div class="cmp-grid">
+    <div class="pos rv">
+      <svg viewBox="0 0 400 340" aria-label="도입 부담과 비용 기준 위치 비교">
+        <rect x="40" y="10" width="350" height="290" rx="16" class="bgq"/>
+        <line x1="40" y1="155" x2="390" y2="155" class="ax"/><line x1="215" y1="10" x2="215" y2="300" class="ax"/>
+        <text x="215" y="328" text-anchor="middle">도입이 쉬움  →</text>
+        <text x="22" y="155" text-anchor="middle" transform="rotate(-90 22 155)">비용 부담이 낮음  →</text>
+        <circle cx="115" cy="240" r="50" class="o"/><text x="115" y="236" text-anchor="middle" class="lb">사람 순찰</text><text x="115" y="256" text-anchor="middle" class="lb s">놓치기 쉬움</text>
+        <circle cx="120" cy="82" r="56" class="o"/><text x="120" y="76" text-anchor="middle" class="lb">대형 솔루션</text><text x="120" y="96" text-anchor="middle" class="lb s">새 센서, 큰 비용</text>
+        <circle cx="305" cy="82" r="62" class="me"/><text x="305" y="80" text-anchor="middle" class="lb w">0ERROR</text><text x="305" y="102" text-anchor="middle" class="lb w s">설치 없이, 월 구독</text>
+      </svg>
+    </div>
+    <table class="tbl rv">
+      <thead><tr><th></th><th>사람 순찰</th><th>대형 솔루션</th><th class="me">0ERROR</th></tr></thead>
+      <tbody>
+        <tr><td>새 장비 설치</td><td>없음</td><td class="x">필요</td><td class="me ok">없음</td></tr>
+        <tr><td>고장 전 감지</td><td class="x">어려움</td><td>가능</td><td class="me ok">가능</td></tr>
+        <tr><td>원인 설명</td><td class="x">경험에 기댐</td><td>전문가 필요</td><td class="me ok">한 줄 진단</td></tr>
+        <tr><td>도입 기간</td><td>-</td><td class="x">몇 달</td><td class="me ok">짧게</td></tr>
+        <tr><td>맞는 공장</td><td>모두</td><td class="x">대형 위주</td><td class="me ok">중소 바이오</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+
+<!-- 10. 도입 과정과 요금 -->
+<section class="road"><div class="wrap">
+  <h2 class="c">도입은 이렇게 진행돼요</h2>
+  <ol class="tline">
+    <li class="rv"><span>1</span><b>상담</b><p>감시할 설비와 쌓이는 데이터를 함께 확인해요.</p></li>
+    <li class="rv"><span>2</span><b>데이터 연결</b><p>공장 시스템에 읽기 전용으로 연결해요.</p></li>
+    <li class="rv"><span>3</span><b>정상 패턴 학습</b><p>설비마다 평소 모습을 AI가 익혀요.</p></li>
+    <li class="rv"><span>4</span><b>알림 시작</b><p>징후가 보이면 바로 알려 드려요.</p></li>
+  </ol>
+  <div class="price rv">
+    <div class="pl"><small>요금</small><b>설비 1대당 월 구독</b><p>필요한 설비만 골라 작게 시작하고, 효과를 본 뒤 늘려 가요.</p></div>
+    <ul><li>대시보드와 실시간 알림</li><li>설비별 한 줄 진단</li><li>월간 설비 상태 리포트</li></ul>
+    <a class="btn t" href="#apply">요금 문의하기</a>
+  </div>
+</div></section>
+
+<!-- 11. 자주 묻는 질문 -->
+<section class="faq"><div class="wrap" style="max-width:820px">
+  <h2 class="c">도입 전에 많이 물어보세요</h2>
+  <div style="margin-top:36px">
+  <details open><summary>공장 시스템을 건드리나요?</summary><p>아니요. 데이터를 읽기만 하고, 설비를 켜고 끄거나 설정을 바꾸지 않아요.</p></details>
+  <details><summary>데이터가 공장 밖으로 나가나요?</summary><p>필요한 설비 데이터만 받아요. 연결 방식은 공장의 보안 기준에 맞춰 함께 정해요.</p></details>
+  <details><summary>잘못된 알림이 많으면 어떡하죠?</summary><p>설비마다 평소 패턴을 먼저 익힌 뒤 알려요. 알림마다 근거 신호를 함께 보여 줘서 바로 판단할 수 있어요.</p></details>
+  <details><summary>도입까지 얼마나 걸리나요?</summary><p>새 장비 설치가 없어서, 데이터 연결과 학습 기간만 있으면 돼요.</p></details>
+  <details><summary>어떤 설비부터 시작하면 좋을까요?</summary><p>클린룸 공조기처럼 멈추면 배치 전체가 위험한 설비부터 시작하길 권해요.</p></details>
+  </div>
+</div></section>
+
+<!-- 12. 마지막 신청 -->
+<section id="apply" class="final2"><div class="bg" style="background-image:url(tanks.jpg)"></div><div class="wrap c">
+  <h2>고장 나기 전에,<br>0ERROR가 먼저 알려 드릴게요</h2>
+  <p class="sub">감시하고 싶은 설비를 알려 주시면 도입 방법을 안내해 드려요.</p>
+  <a class="btn t big" href="#apply">도입 문의하기</a>
+</div></section>
+</main>
+<div class="bar"><div class="wrap"><span>경보 전에 먼저 아는 설비 관리, 0ERROR</span><a class="btn t" href="#apply">도입 문의하기</a></div></div>
+<script>
+{
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,.stage3d').forEach(el=>io.observe(el));
+const bad=document.getElementById('chainBad');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+new IntersectionObserver((es,o)=>{es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();
+  bad.querySelectorAll('.node').forEach((n,i)=>setTimeout(()=>n.classList.add('on'),reduce?0:i*550));
+})},{threshold:.5}).observe(bad);
+document.querySelectorAll('.stats3 b[data-to]').forEach(b=>{
+  new IntersectionObserver((es,o)=>{es.forEach(e=>{if(!e.isIntersecting)return;o.disconnect();
+    const to=+b.dataset.to;if(reduce){b.textContent=to;return}
+    const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1200);b.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step);
+  })},{threshold:.6}).observe(b);
+});
+}
+</script>
+</body>
+</html>
