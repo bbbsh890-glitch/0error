@@ -3,214 +3,460 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>0ERROR | Coolant Loop Predictive Maintenance (MVP 데모)</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<title>0ERROR 설비 예지보전</title>
+<meta name="claude:search" content="바이오·제약 공장 설비 예지보전 데모 대시보드. 수냉, 냉동·냉장, 클린룸 공조기, 주사용수, 동결건조기, 바이오리액터를 탭으로 전환하고 고장 시나리오를 실행하면 원인 확률, 잔여 수명, 센서 추세, 계통도가 바뀐다. 어두운 화면에 청록색 강조. Predictive maintenance dashboard, simulated data.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{--bg:#0b0f14;--panel:#121820;--line:#222b36;--text:#e8eef2;--mute:#8d9aa6;--amber:#f5a524;--red:#ff4a3d;--ok:#2fd08f;--teal:#38e0cf;--blue:#4aa3ff;--yel:#ffd43b;--org:#ff7a50;--vio:#a78bfa}
+:root{color-scheme:dark;--bg:#0a0e13;--card:#111820;--line:#222c37;--ink:#eef3f7;--sub:#9aa8b5;--teal:#36e0cc;--ok:#2fd08c;--warn:#f5a524;--bad:#ff6257}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-.wrap{max-width:1600px;margin:0 auto;padding:18px 22px 28px}
-header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
-.brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-.logo{font-weight:900;font-size:26px;letter-spacing:.02em}.logo b{color:var(--teal)}
-.ttl b{display:block;font-size:22px}.ttl span{color:var(--mute);font-size:14px}
-.meta{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;color:var(--mute)}
-.meta b{color:var(--text);font-weight:700}
-.rec i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--red);margin-right:8px;animation:bk 1s infinite}
-.mon i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ok);margin-right:8px}
-.mon b{color:var(--ok)}
-@keyframes bk{50%{opacity:.25}}
-.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
-.ctrl span{color:var(--mute);font-size:14px;margin-right:4px}
-.sc{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font-size:14px}
-.sc.on{border-color:var(--teal);color:var(--teal);background:rgba(56,224,207,.1)}
-.note{color:var(--mute);font-size:13px;margin-left:auto}
-.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.85fr);grid-template-rows:auto auto auto;gap:16px}
-@media(max-width:1200px){.g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}}
-.p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
-.p h3{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--mute)}
-.status{grid-row:span 2}
-@media(max-width:1200px){.status{grid-row:auto}}
-.big{display:flex;align-items:center;gap:14px;font-size:64px;font-weight:900;line-height:1.1;margin:6px 0 14px}
-.big i{width:26px;height:26px;border-radius:50%}
-.s-ok .big{color:var(--ok)}.s-ok .big i{background:var(--ok)}
-.s-warn .big{color:var(--amber)}.s-warn .big i{background:var(--amber)}
-.s-crit .big{color:var(--red)}.s-crit .big i{background:var(--red);animation:bk .8s infinite}
-.cause{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:16px}
-.cause b{font-size:28px}.cause em{font-style:normal;font-weight:800;font-size:28px;color:var(--amber)}
-.rul{font-size:72px;font-weight:900;line-height:1.1;margin:8px 0 4px}
-.rulbar{height:12px;background:#2a3440;border-radius:2px;margin-top:22px;overflow:hidden}
-.rulbar div{height:100%;background:var(--amber);transition:width .5s}
-.kpis{grid-column:span 2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:14px 6px}
-@media(max-width:1200px){.kpis{grid-column:auto;grid-template-columns:repeat(3,minmax(0,1fr))}}
-.kpis>div{padding:4px 16px;border-right:1px solid var(--line)}.kpis>div:last-child{border:0}
-.kpis span{color:var(--mute);font-size:14px}
-.kpis b{display:block;font-size:40px;font-weight:800;letter-spacing:-.01em}
-.kpis b small{font-size:14px;color:var(--mute);font-weight:500;margin-left:6px}
-.kpis em{font-style:normal;font-size:13px;color:var(--mute)}
-.kpis em.hot{color:var(--amber)}
-canvas{width:100%;display:block}
-.loop svg{width:100%;height:auto}
-.loop .msg{text-align:center;color:var(--amber);font-weight:700;margin-top:4px;min-height:22px}
-.loop .msg.ok{color:var(--ok)}
-.prob .row{display:grid;grid-template-columns:110px 1fr 52px;gap:14px;align-items:center;padding:12px 0}
-.prob .bar{height:12px;background:#2a3440}.prob .bar div{height:100%;background:#4b5663;transition:width .5s}
-.prob .row.top span{color:var(--text);font-weight:700}.prob .row.top .bar div{background:var(--amber)}.prob .row.top b{color:var(--amber)}
-.prob span{color:var(--mute)}.prob b{text-align:right;font-weight:600}
-.health{display:flex;justify-content:space-between;align-items:baseline}
-.health b{font-size:40px;font-weight:900;color:var(--amber)}
-.bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:1200px){.bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:760px){.bottom{grid-template-columns:minmax(0,1fr)}}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#56626e;font-size:12.5px;margin-top:12px}
-.toast{position:fixed;right:20px;bottom:20px;width:340px;max-width:calc(100vw - 32px);background:#1a222c;border:2px solid var(--amber);border-radius:16px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(160%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:9}
-.toast.show{transform:none}
-.toast .h{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}.toast .h b{color:var(--teal)}
-.toast p{margin:6px 0 0}.toast strong{color:var(--amber)}
-.toast button{margin-top:10px;background:var(--teal);color:#062a27;border:0;border-radius:8px;padding:7px 12px;font-weight:700}
-@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis>div{border:0;padding:8px 10px}.kpis b{font-size:30px}.big{font-size:48px}.rul{font-size:54px}.ttl b{font-size:18px}.meta{gap:10px}.wrap{padding:14px}}
-@media(prefers-reduced-motion:reduce){.rec i,.s-crit .big i{animation:none}.toast{transition:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-x:clip}
+.w{max-width:1280px;margin:auto;padding-inline:16px}
+h1,h2,h3,p{margin:0}h3{font-size:15px;font-weight:500;color:var(--sub)}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:6px 16px;cursor:pointer}
+button:hover{border-color:var(--sub)}:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--ok));flex:none}
+.s0{--c:var(--ok)}.s1{--c:var(--warn)}.s2{--c:var(--bad)}
+.sub{color:var(--sub);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand"><div class="logo"><b>0</b>ERROR</div><div class="ttl"><b>Coolant Loop Predictive Maintenance</b><span>냉각 계통 이상 진단 · 잔여 수명 예측</span></div></div>
-  <div class="meta">
-    <div><span class="rec"><i></i><b>REC</b> 데이터 기록 중</span><br><span id="file"></span></div>
-    <div><span class="mon"><i></i><b>실시간 모니터링</b></span> <b id="clock"></b><br>UNIT 01 · Liquid Cooling Loop</div>
+<style>
+#top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+#top .w,main.w{max-width:1760px}#detail,footer.w{max-width:1280px;margin-inline:auto}
+#top .w{display:flex;align-items:center;gap:0 18px}
+h1{font-size:24px;font-weight:800;letter-spacing:-.02em}h1 i{font-style:normal;color:var(--teal)}
+.ctl{display:flex;gap:8px}.ctl button[aria-pressed=true]{border-color:var(--teal);color:var(--teal)}
+nav{flex:1}#tabs{display:flex;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;gap:7px;min-height:54px;padding:0 12px;color:var(--sub);text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);font-weight:700;border-color:var(--teal)}
+@media(max-width:1180px){#top .w{flex-wrap:wrap;justify-content:space-between;padding-top:6px}nav{order:3;flex:1 0 100%}nav a{min-height:46px}}
+main{padding-block:12px}#detail{padding-block:8px 20px}
+</style>
+<header id="top"><div class="w">
+  <h1><i>0</i>ERROR</h1>
+  <nav aria-label="설비 선택"><div id="tabs"></div></nav>
+  <div class="ctl"><button id="pause" aria-pressed="false">일시정지</button><button id="fast" aria-pressed="false">5배속</button></div>
+</div></header>
+
+<main class="w">
+<style>
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h2{font-size:clamp(26px,4vw,38px);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+#plant{display:flex;flex-direction:column;gap:10px;height:calc(var(--vh,100vh) - var(--hh,56px) - 24px);min-height:var(--mh)}
+#plant{--mh:520px}#plant .top{margin:0;align-items:center}#plant h2{font-size:24px}#plant .top>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+.units{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px}
+.unit{display:flex;flex-direction:column;gap:5px;border-radius:12px;background:var(--card);padding:10px 14px;color:inherit;text-decoration:none;border:1px solid var(--line);overflow:hidden}
+.unit:hover{border-color:var(--sub)}.unit.s1,.unit.s2{border-color:var(--c)}
+.unit .hd,.unit .ln{display:flex;justify-content:space-between;gap:10px;align-items:baseline;white-space:nowrap}
+.unit strong{font-size:17px}.unit .hd b{color:var(--c);font-size:16px;overflow:hidden;text-overflow:ellipsis}.unit .hd .dot{margin-right:7px}
+.unit .ln{font-size:14px;color:var(--sub)}.unit .ln span{overflow:hidden;text-overflow:ellipsis}.unit .ln b{color:var(--ink);font-weight:600}
+.mini{display:flex;gap:4px;padding-block:2px}.mini i{flex:1;height:7px;border-radius:4px;background:#26313d}
+.mini .done{background:color-mix(in srgb,var(--c) 50%,#26313d)}.mini .here{background:var(--c)}
+.duo{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-top:4px}
+.duo>*{min-height:0;position:relative}.duo svg{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important;margin:0!important}
+.unit .dia text,.unit .dia text.n{font-size:18.5px}.unit .dia text.v,.unit .dia text.n{display:none}
+.unit .sig text{display:none}.unit .sig text.k{display:inline;font-size:13px}
+@media(max-width:1000px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}#plant{--mh:660px}.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.unit .sig text.k{font-size:12px}}
+@media(max-width:640px){#plant h2{font-size:20px}#plant .top{gap:8px}.unit{padding:9px 10px}.units{gap:8px}.unit .hd,.unit .ln{flex-direction:column;gap:0}.unit .nx,.duo{display:none!important}.unit .ln span{white-space:normal}.unit .ln .tm{font-size:16px}#plant{--mh:600px}}
+</style>
+<section id="plant" hidden>
+  <div class="top"><div><h2 id="sum"></h2><p class="sub" id="first"></p></div>
+  <div class="ctl" style="flex-wrap:wrap"><button id="allbad">6대 모두 이상 상황 보기</button><button id="allok">전체 정상으로</button></div></div>
+  <div class="units" id="units"></div>
+</section>
+
+<style>
+.scn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.scn button[aria-pressed=true]{border-color:var(--teal);background:#0f2c2d;color:var(--teal)}
+.alert{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border:1px solid var(--c);border-radius:14px;padding:12px 18px;margin-bottom:14px;background:var(--card)}
+.alert p{flex:1 1 280px}.alert button{background:var(--teal);color:#04201d;border-color:var(--teal);font-weight:700}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.a5{grid-column:span 5}.a7{grid-column:span 7}.a12{grid-column:span 12}.a4{grid-column:span 4}.a6{grid-column:span 6}
+@media(max-width:860px){.a5,.a7,.a4,.a6{grid-column:span 12}}
+.big{display:flex;align-items:center;gap:12px;font-size:46px;font-weight:800;line-height:1.15;color:var(--c)}.big .dot{width:20px;height:20px}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cause{font-size:24px;font-weight:700}.rul{font-size:38px;font-weight:800;line-height:1.2}
+.bar{height:10px;border-radius:4px;background:#26313d;overflow:hidden}.bar i{display:block;height:100%;background:var(--c);border-radius:4px;transition:width .5s}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.dia svg{display:block;width:100%;max-height:330px}
+.dia text{fill:var(--ink);font-size:14px;text-anchor:middle}.dia text.v{fill:var(--teal);font-weight:700}.dia text.n{fill:var(--sub);font-size:13px}
+.dia .p>rect,.dia .p>circle,.dia .p>polygon{fill:#18222d;stroke:#b9c7d3;stroke-width:2.5}
+.dia .pipe path{fill:none;stroke:#56636f;stroke-width:7}.dia .pipe path:nth-child(even){stroke:var(--teal);stroke-width:2.5;stroke-dasharray:9 9;animation:f 1s linear infinite}
+@keyframes f{to{stroke-dashoffset:-18}}
+.dia .hit>rect,.dia .hit>circle,.dia .hit>polygon{stroke:var(--c);fill:color-mix(in srgb,var(--c) 22%,#111820);stroke-width:4}
+.dia .pipe.hit path{stroke:var(--c)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:10px}
+.tile{border-radius:12px;text-align:start;background:var(--card);padding:12px 14px;display:grid;gap:2px;align-content:start}
+.tile[aria-pressed=true]{border-color:var(--teal)}
+.tile span{font-size:14px;color:var(--sub)}.tile b{font-size:26px;line-height:1.2;white-space:nowrap}.tile b small{font-size:14px;font-weight:500;color:var(--sub);margin-left:4px}
+.tile em{font-style:normal;font-size:13px;color:var(--sub)}.tile em.x{color:var(--warn);font-weight:600}
+.tile svg{width:100%;height:30px;display:block;margin-top:4px}
+#chart{display:block;width:100%;height:300px;margin-top:8px;touch-action:pan-y}
+#chart text{font-size:13px;fill:var(--sub)}
+.pb{display:grid;gap:10px;margin-top:12px}.pb div.r{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3em;gap:10px;align-items:center;font-size:15px}.pb .r>span:last-child{text-align:end}.pb .on{font-weight:700}
+.log{list-style:none;margin:10px 0 0;padding:0;font-size:15px}.log li{display:grid;grid-template-columns:5.2em 1fr;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.log li span{color:var(--sub)}
+.card h3+p{margin-top:8px}.steps{margin:8px 0 0;padding-left:20px}.steps li{margin:4px 0}
+footer{border-top:1px solid var(--line);padding-block:18px 30px}
+.sig{display:block;width:100%;height:300px;margin-top:8px}.sig text{font-size:13px;fill:var(--sub)}.sig text.k{fill:var(--ink);font-weight:600}
+.flow{list-style:none;display:flex;gap:26px;margin:14px 0 0;padding:0}
+.flow li{flex:1;position:relative;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--sub);display:grid;gap:2px;align-content:start}
+.flow li+li::before{content:"";position:absolute;left:-19px;top:50%;width:9px;height:9px;border:solid #56636f;border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.flow b{font-size:16px;line-height:1.35;font-weight:600}.flow span{font-size:14px}
+.flow .done{color:var(--ink);background:#18222d}.flow .here{color:var(--ink);border:2px solid var(--c);background:color-mix(in srgb,var(--c) 16%,#111820)}
+.flow .tag{color:var(--teal);font-weight:600}.flow .old{color:#ff8d84;font-weight:600}
+@media(max-width:760px){.flow{flex-direction:column;gap:22px}.flow li+li::before{left:50%;top:-15px;transform:translateX(-50%) rotate(135deg)}}
+@media(max-width:600px){.card{padding:16px 14px}.dia text,.dia text.n{font-size:17px}}
+</style>
+<section id="detail" hidden>
+  <div class="top"><div><h2 id="dn"></h2><p class="sub" id="ds"></p></div><p class="sub">가상 데이터 · <span id="spd"></span></p></div>
+  <div class="scn" id="scn" role="group" aria-label="데모 시나리오"></div>
+  <div class="alert" id="alert" hidden><p id="amsg"></p><button id="fix">정비 완료로 처리</button></div>
+  <div class="g">
+    <div class="card a5" id="state">
+      <h3>설비 상태</h3><div class="big"><i class="dot"></i><span id="st"></span></div>
+      <hr><h3>예상 원인</h3><div class="row"><span class="cause" id="cz"></span><span class="cause" id="cp"></span></div>
+      <hr><h3>잔여 수명</h3><div class="rul" id="rul"></div><p class="sub" id="ruls"></p>
+      <hr><div class="row"><h3>설비 건강 점수</h3><b id="hs"></b></div><div class="bar" style="margin-top:8px"><i id="hb"></i></div>
+    </div>
+    <div class="card a7"><h3 id="dt">계통도</h3><div id="dia" class="dia"></div></div>
+    <div class="card a12" id="flowc"><div class="row"><h3>고장 진행 흐름</h3><span class="sub" id="fs"></span></div><p id="fn" class="sub" style="font-size:16px"></p><ol class="flow" id="flow"></ol></div>
+    <div class="a12 tiles" id="tiles" role="group" aria-label="센서 선택"></div>
+    <div class="card a6"><h3 id="gt"></h3><svg id="sig" class="sig" role="img"></svg><p class="sub" id="gn"></p></div>
+    <div class="card a6"><div class="row"><h3 id="ct"></h3><span class="sub">센서를 누르면 바뀌어요</span></div><svg id="chart" role="img"></svg></div>
+    <div class="card a4"><h3>고장 원인 확률</h3><div class="pb" id="pb"></div></div>
+    <div class="card a4"><h3>판단 근거와 권장 조치</h3><p id="ev"></p><ol class="steps" id="ac"></ol></div>
+    <div class="card a4"><h3>영향받는 배치</h3><p id="bt"></p><hr><h3>알림 기록</h3><ul class="log" id="log"></ul></div>
   </div>
-</header>
-
-<div class="ctrl" role="group" aria-label="데모 시나리오">
-  <span>데모 시나리오</span>
-  <button class="sc on" data-s="normal">정상 운전</button>
-  <button class="sc" data-s="fan">방열성능 저하 (팬 OFF)</button>
-  <button class="sc" data-s="clog">배관 막힘</button>
-  <button class="sc" data-s="leak">냉각수 누수</button>
-  <button class="sc" data-s="load">발열 과부하</button>
-  <span class="note">체험용 데모 · 실제 시험대 데이터 패턴을 바탕으로 한 가상 데이터</span>
-</div>
-
-<div class="g">
-  <section class="p status s-ok" id="status">
-    <h3>설비 상태</h3>
-    <div class="big"><i></i><span id="stTxt">정상</span></div>
-    <div class="cause"><div><h3>예상 원인</h3><b id="cause">이상 없음</b></div><em id="causeP"></em></div>
-    <h3 style="margin-top:18px">잔여 수명</h3>
-    <div class="rul" id="rul">—</div>
-    <div style="color:var(--mute)" id="rulTxt">한계 도달 예상 없음</div>
-    <div class="rulbar"><div id="rulBar" style="width:100%;background:var(--ok)"></div></div>
-  </section>
-
-  <section class="p kpis">
-    <div><span>입구 온도</span><b id="kIn">0<small>℃</small></b><em id="dIn"></em></div>
-    <div><span>출구 온도</span><b id="kOut">0<small>℃</small></b><em id="dOut"></em></div>
-    <div><span>발열부 온도</span><b id="kHs">0<small>℃</small></b><em id="dHs"></em></div>
-    <div><span>유량</span><b id="kFl">0<small>L/min</small></b><em id="dFl"></em></div>
-    <div><span>압력</span><b id="kPr">0<small>kPa</small></b><em id="dPr"></em></div>
-  </section>
-
-  <section class="p"><h3>온도 추세 ℃</h3><canvas id="cT" width="900" height="380" aria-label="입구, 출구, 발열부 온도 추세"></canvas></section>
-
-  <section class="p loop"><h3>냉각 계통</h3>
-    <svg viewBox="0 0 440 260" aria-label="펌프, 밸브, 발열부, 라디에이터로 이루어진 냉각 계통도">
-      <path d="M60 60 H380 V230 H60 Z" fill="none" stroke="#5b6672" stroke-width="5"/>
-      <path id="flowp" d="M60 60 H380 V230 H60 Z" fill="none" stroke="#38e0cf" stroke-width="3" stroke-dasharray="6 14"><animate id="flowA" attributeName="stroke-dashoffset" from="0" to="-40" dur="1s" repeatCount="indefinite"/></path>
-      <circle cx="60" cy="145" r="24" fill="#121820" stroke="#c9d3db" stroke-width="3"/><text x="60" y="151" text-anchor="middle" fill="#e8eef2" font-size="18" font-weight="700">P</text><text x="96" y="150" fill="#8d9aa6" font-size="14">펌프</text>
-      <path d="M120 46 L150 60 L120 74 Z M180 46 L150 60 L180 74 Z" fill="#121820" stroke="#c9d3db" stroke-width="3"/><text x="150" y="34" text-anchor="middle" fill="#8d9aa6" font-size="14">밸브</text>
-      <rect x="230" y="36" width="90" height="48" fill="#2a1414" stroke="#c9d3db" stroke-width="3" id="hsBox"/><text x="275" y="66" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" id="hsTxt">0℃</text><text x="275" y="24" text-anchor="middle" fill="#8d9aa6" font-size="14">발열부</text>
-      <g id="rad"><rect x="356" y="110" width="48" height="80" fill="#f5a524" opacity=".9"/><path d="M362 124h36M362 136h36M362 148h36M362 160h36M362 172h36" stroke="#7a4f00" stroke-width="2"/></g>
-      <text x="340" y="140" text-anchor="end" fill="#8d9aa6" font-size="14">라디에이터</text>
-      <text x="340" y="160" text-anchor="end" font-size="14" font-weight="700" id="fanTxt" fill="#2fd08f">팬 ON</text>
-    </svg>
-    <div class="msg ok" id="loopMsg">냉각 계통 정상 순환 중</div>
-  </section>
-
-  <section class="p prob" style="grid-column:1"><h3>고장 원인 확률</h3><div id="prob"></div></section>
-
-  <div class="bottom" style="grid-column:2/-1">
-    <section class="p"><h3>유량 L/min</h3><canvas id="cF" width="440" height="300" aria-label="유량 추세"></canvas></section>
-    <section class="p"><h3>압력 kPa</h3><canvas id="cP" width="440" height="300" aria-label="압력 추세"></canvas></section>
-    <section class="p"><div class="health"><h3>설비 건강 점수</h3><b id="hScore">100점</b></div><canvas id="cH" width="440" height="270" aria-label="설비 건강 점수 추세"></canvas></section>
-  </div>
-</div>
-<div class="foot"><span>RF classifier · RUL regressor + physics extrapolation · window 60s</span><span>0ERROR MVP 데모 · 실제 냉각 시험대 대시보드를 웹으로 옮긴 체험판</span></div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"><div class="h"><b>0ERROR 알림</b><span>방금</span></div><p id="tMsg"></p><button id="tOk">확인</button></div>
+</section>
+</main>
+<footer class="w sub">체험용 데모입니다. 센서값, 배치 번호, 한계값은 모두 예시예요. 진단은 학습된 모델이 아니라 고장별 센서 변화 패턴과 비교하는 간이 계산이고, 잔여 수명은 최근 추세를 한계까지 이어서 구합니다.</footer>
 
 <script>
 {
-const $=id=>document.getElementById(id);
-const BASE={in:32.6,out:37.4,hs:47.5,fl:0.78,pr:2.9};
-const LIM={out:50,fl:0.4,pr:1.5};
-const CAUSES=[['normal','정상'],['clog','배관 막힘'],['leak','냉각수 누수'],['load','발열 과부하'],['fan','방열성능 저하']];
-const N=300;let S='normal',t=0,alerted=false;
-const H={in:[],out:[],hs:[],fl:[],pr:[],health:[]};
-for(let i=0;i<N;i++){H.in.push(BASE.in);H.out.push(BASE.out);H.hs.push(BASE.hs);H.fl.push(BASE.fl);H.pr.push(BASE.pr);H.health.push(98);}
-const rnd=(a)=>(Math.random()-.5)*a;
-function target(){
-  const k=Math.min(1,t/240);
-  let d={in:0,out:0,hs:0,fl:0,pr:0};
-  if(S==='fan')d={in:3.2*k,out:3.2*k,hs:3.0*k,fl:0,pr:-0.4*k};
-  if(S==='clog')d={in:1.2*k,out:2.4*k,hs:3.2*k,fl:-0.32*k,pr:1.3*k};
-  if(S==='leak')d={in:1.5*k,out:2.6*k,hs:2.8*k,fl:-0.25*k,pr:-1.2*k};
-  if(S==='load')d={in:1.0*k,out:3.8*k,hs:5.5*k,fl:0,pr:0};
-  return d;
+/* ── 설비 정의 ─────────────────────────────
+ s: [키, 이름, 단위, 소수점, 정상값, 노이즈, 한계값(없으면 null), 지연지수]
+    지연지수>1 이면 고장이 상당히 진행된 뒤에야 움직이는 센서
+ f: 고장. part=계통도 부품, T=한계 도달까지 시간(h), lim=한계 센서, d=한계 시점 변화량 */
+const SYS=[
+{id:'cooling',n:'수냉 설비',u:'UNIT 01 · 공정 냉각수 순환 계통',batch:['MAB-2612 (배양 9일차)',52],
+ s:[['ti','입구 온도','℃',1,32.5,.12,null],['to','출구 온도','℃',1,37.4,.12,50],['th','발열부 온도','℃',1,47.5,.2,null],['q','유량','L/min',2,.78,.008,.4],['p','압력','kPa',1,2.9,.05,1.5]],
+ f:[{n:'방열성능 저하',part:'rad',T:3,lim:'to',d:{ti:12.4,to:12.6,th:12.8},a:['라디에이터 팬 전원과 회전 확인','방열 핀 먼지 제거','팬 교체 부품 준비']},
+ {n:'배관 막힘',part:'valve',T:2.5,lim:'q',d:{ti:.8,to:5.4,th:9,q:-.38,p:1.6},a:['스트레이너와 밸브 개도 확인','배관 세척 일정 잡기','냉각수 수질 확인']},
+ {n:'냉각수 누수',part:'pipe',T:1.8,lim:'p',d:{to:1.6,th:3,q:-.2,p:-1.4},a:['이음부와 펌프 씰 누수 점검','냉각수 보충','누수 구간 차단 준비']},
+ {n:'발열 과부하',part:'heat',T:1.5,lim:'to',d:{ti:4.5,to:12.6,th:23},a:['발열부 부하 낮추기','예비 냉각 용량 확인','부하 상승 원인 확인']}],
+ svg:()=>pipe('M60 45H350V205H60Z')+C('pump',60,125,26,'펌프')+V('valve',125,45,'밸브')+B('heat',185,20,100,50,'발열부')+B('rad',295,96,110,58,'라디에이터')+val('th',235,90)+val('q',205,195)+val('ti',122,130)},
+{id:'cold',n:'냉동·냉장',u:'CS-02 · 의약품 냉장창고 (2~8℃, R-134a)',batch:['완제 보관 로트 FP-1187 외 3건',240],
+ s:[['t','고내 온도','℃',1,5,.08,8,2.4],['ps','흡입 압력','MPa',3,.12,.0015,null],['pd','토출 압력','MPa',2,.97,.008,1.6],['i','압축기 전류','A',1,14.2,.1,null],['du','압축기 가동률','%',0,55,.6,null],['sh','과열도','K',1,6,.15,null]],
+ f:[{n:'냉매 누설',part:'pipe',T:96,lim:'t',d:{t:3,ps:-.08,pd:-.22,i:-2.6,du:41,sh:14},a:['배관 이음부 누설 탐지','냉매 충전량 확인','보관 제품 이동 창고 확보']},
+ {n:'응축기 오염',part:'cond',T:240,lim:'pd',d:{t:.6,ps:.015,pd:.63,i:4.6,du:20,sh:-1},a:['응축기 핀 세척','응축기 팬 확인','주변 환기 상태 확인']},
+ {n:'증발기 착상',part:'evap',T:30,lim:'t',d:{t:3,ps:-.05,pd:-.08,i:-1.4,du:36,sh:-4.5},a:['제상 히터와 제상 주기 확인','문 패킹과 개폐 이력 확인','수동 제상 실행']},
+ {n:'압축기 마모',part:'comp',T:360,lim:'t',d:{t:3,ps:.08,pd:-.2,i:-2,du:40,sh:1},a:['압축기 밸브와 오일 점검','예비 압축기 준비','교체 일정 잡기']}],
+ svg:()=>pipe('M60 45H350V205H60Z')+C('comp',60,125,30,'압축기')+B('cond',150,20,120,50,'응축기')+V('exp',350,125,'')+T(296,130,'팽창밸브','n')+B('evap',150,180,120,50,'증발기')+val('pd',105,30)+val('ps',105,232)+T(210,118,'고내 온도','n')+val('t',210,140)},
+{id:'hvac',n:'클린룸 공조기',u:'AHU-03 · 무균 충전실 공조',batch:['FILL-0457 (충전 예정)',72],
+ s:[['dp','HEPA 필터 차압','Pa',0,250,2,450],['w','팬 전력','kW',2,7.5,.05,null],['q','급기 풍량','m³/h',0,12000,70,null],['rp','실간 차압','Pa',1,15,.15,10],['v','냉수 밸브 개도','%',0,45,.6,null],['rh','실내 습도','%',1,45,.3,60,2.4]],
+ f:[{n:'필터 막힘',part:'hepa',T:504,lim:'dp',d:{dp:200,w:1.7,q:-900,rp:-2},a:['HEPA 필터 교체 일정 잡기','교체 후 완전성 시험 준비','전단 필터 상태 확인']},
+ {n:'팬 벨트 미끄러짐',part:'fan',T:120,lim:'rp',d:{dp:-95,w:-1.7,q:-3000,rp:-5},a:['팬 벨트 장력과 마모 확인','벨트 교체 부품 준비','베어링 소음 확인']},
+ {n:'댐퍼 고착',part:'damp',T:36,lim:'rp',d:{dp:-20,w:.5,q:-700,rp:-5},a:['댐퍼 구동기 동작 확인','링크와 축 윤활','실간 차압 수동 점검']},
+ {n:'냉수 코일 성능 저하',part:'coil',T:240,lim:'rh',d:{v:50,rh:15,dp:4},a:['냉수 공급 온도와 유량 확인','코일 세척','밸브 구동기 확인']}],
+ svg:()=>pipe('M4 90H365V205H42V90')+B('damp',12,64,60,52,'댐퍼')+B('coil',88,64,78,52,'냉수 코일')+C('fan',204,90,26,'팬')+B('hepa',244,64,58,52,'HEPA')+B('room',320,40,92,130,'클린룸')+val('dp',273,52)+val('v',127,52)+val('rp',366,132)+T(200,228,'환기','n')},
+{id:'wfi',n:'주사용수(WFI)',u:'WFI-01 · 80℃ 순환 루프, RO·EDI 방식',batch:['BUF-3310 완충액 제조',96],
+ s:[['c','전도도 (80℃)','µS/cm',2,1.2,.015,2.7],['toc','TOC','ppb',0,60,1.2,500],['q','순환 유속','m/s',2,1.5,.012,1],['p','공급 압력','bar',1,3.2,.03,null],['v','스팀 밸브 개도','%',0,40,.6,null],['t','루프 온도','℃',1,80,.15,70,2.4],['ro','RO 막 차압','bar',2,1.2,.015,2.5]],
+ f:[{n:'RO 막 오염',part:'ro',T:432,lim:'ro',d:{ro:1.3,c:.4,toc:35},a:['RO 막 화학 세정(CIP) 일정 잡기','전처리 필터 확인','세정 후 차압 비교']},
+ {n:'순환펌프 성능 저하',part:'pump',T:144,lim:'q',d:{q:-.5,p:-1.1,t:-1.5},a:['펌프 임펠러와 씰 점검','예비 펌프 전환 준비','저유속 구간 미생물 채취']},
+ {n:'열교환기 오염',part:'hx',T:96,lim:'t',d:{v:48,t:-10},a:['열교환기 스케일 확인','스팀 트랩 점검','세정 일정 잡기']},
+ {n:'EDI 성능 저하',part:'edi',T:30,lim:'c',d:{c:1.5,toc:12},a:['EDI 모듈 전류 확인','전도도 센서 교차 확인','사용점 공급 차단 기준 검토']}],
+ svg:()=>pipe('M4 60H250','M250 85V205H375V60H285')+B('ro',28,35,70,50,'RO')+B('edi',122,35,70,50,'EDI')+B('tank',218,28,76,76,'저장탱크')+C('pump',250,165,25,'펌프')+B('hx',278,180,92,50,'열교환기')+T(340,110,'사용점','n')+val('ro',63,24)+val('c',157,24)+val('q',190,170)+val('t',190,215)},
+{id:'lyo',n:'동결건조기',u:'FD-01 · 1차 건조 단계',batch:['LYO-0219 (1차 건조 중)',31],
+ s:[['p','챔버 진공도','Pa',1,10,.12,20,2.4],['b','진공 조절밸브 개도','%',0,35,.5,null],['i','진공펌프 전류','A',1,8,.05,null],['ct','콘덴서 온도','℃',1,-65,.2,-50],['st','선반 온도','℃',1,-20,.06,-17],['q','열매체 유량','L/min',1,42,.25,null]],
+ f:[{n:'진공 누설',part:'chamber',T:14,lim:'p',d:{p:10,b:-32,i:.6},a:['도어 가스켓 확인','다음 배치 전 누설률 시험','진공 밸브 씰 확인']},
+ {n:'진공펌프 열화',part:'vac',T:40,lim:'p',d:{p:10,b:-20,i:3.4},a:['펌프 오일 상태 확인','예비 펌프 전환 준비','배치 종료 후 펌프 정비']},
+ {n:'콘덴서 성능 저하',part:'cond',T:20,lim:'ct',d:{ct:15,b:-9,p:3},a:['냉동기 냉매와 압축기 확인','콘덴서 결빙량 확인','배치 종료 후 제상']},
+ {n:'열매체 순환 이상',part:'htf',T:10,lim:'st',d:{st:3,q:-14},a:['열매체 펌프와 필터 확인','열매체 액위 보충','제품 온도 확인']}],
+ svg:()=>pipe('M130 85H350V170','M50 130V205H130V130')+B('chamber',20,35,140,100,'건조 챔버')+[0,1,2].map(i=>`<path d="M34 ${98+i*12}H146" stroke="#7f8f9d" stroke-width="3"/>`).join('')+B('cond',205,58,90,54,'콘덴서')+C('vac',350,180,37,'진공펌프')+B('htf',45,182,90,46,'열매체')+val('ct',250,48)+val('p',90,26)+val('q',178,212)},
+{id:'bio',n:'바이오리액터',u:'BR-201 · 500 L 동물세포 배양',batch:['MAB-2612 (배양 9일차)',120],
+ s:[['do','용존산소(DO)','%',1,40,.4,25,2.4],['o','산소 공급량','L/min',2,1.2,.02,null],['i','교반기 전류','A',2,5.2,.03,7.5],['hp','배기 압력','kPa',1,5,.1,20],['ph','pH 편차 (온라인−오프라인)','',3,.01,.002,.15],['na','염기 투입량','mL/h',1,18,.3,null],['t','배양 온도','℃',2,37,.02,null]],
+ f:[{n:'배기필터 막힘',part:'filt',T:26,lim:'hp',d:{hp:15,o:-.1},a:['예비 배기필터로 전환','필터 히터와 응축수 확인','거품 발생 여부 확인']},
+ {n:'스파저 막힘',part:'spar',T:44,lim:'do',d:{do:-15,o:3},a:['산소 공급 라인 압력 확인','교반 속도 조정 검토','배치 종료 후 스파저 교체']},
+ {n:'교반기 베어링 마모',part:'mot',T:160,lim:'i',d:{i:2.3,do:-1.5},a:['교반축 소음과 씰 확인','베어링 교체 부품 준비','배치 종료 후 교체']},
+ {n:'pH 센서 드리프트',part:'probe',T:60,lim:'ph',d:{ph:.14,na:13},a:['오프라인 pH 재측정','센서 1점 보정','예비 센서 비교']}],
+ svg:()=>pipe('M290 20H235V60','M340 215H215')+B('tank',140,58,150,172,'')+`<path d="M143 105H287V227H143Z" fill="#173b40"/><path d="M200 50V178M172 178H228" stroke="#b9c7d3" stroke-width="5" fill="none"/>`+B('mot',165,8,70,42,'교반기')+B('filt',290,4,100,44,'배기필터')+B('spar',310,192,90,44,'스파저')+B('probe',36,120,90,44,'pH 센서')+T(247,88,'배양조','n')+val('hp',340,68)+val('do',255,150)+val('o',355,182)+val('ph',81,184)}
+];
+/* ── 고장 진행 단계: [이름, 근거 센서, 한계 시점 변화량 대비 비율]. 마지막 단계는 기존 경보선 도달 ── */
+const ST={
+cooling:[[['입구 온도 상승','ti',.12],['발열부 온도 상승','th',.35],['방열 여유 감소','to',.65],['출구 온도 50℃ 도달']],
+ [['유량 감소','q',.12],['배관 압력 상승','p',.35],['발열부 온도 상승','th',.6],['유량 0.4 L/min 도달']],
+ [['계통 압력 저하','p',.12],['유량 감소','q',.4],['발열부 온도 상승','th',.65],['압력 1.5 kPa 도달']],
+ [['발열부 온도 상승','th',.12],['입구 온도 상승','ti',.4],['방열 여유 감소','to',.65],['출구 온도 50℃ 도달']]],
+cold:[[['과열도 상승','sh',.12],['토출 압력 저하','pd',.35],['가동률 상승','du',.52],['고내 온도 상승','t',.4],['8℃ 이탈']],
+ [['토출 압력 상승','pd',.12],['압축기 전류 상승','i',.35],['가동률 상승','du',.65],['고압 1.6 MPa 도달']],
+ [['성에로 열교환 저하','sh',.12],['가동률 상승','du',.35],['고내 온도 상승','t',.35],['8℃ 이탈']],
+ [['흡입 압력 상승','ps',.12],['토출 압력 저하','pd',.32],['가동률 상승','du',.5],['고내 온도 상승','t',.4],['8℃ 이탈']]],
+hvac:[[['필터 차압 상승','dp',.12],['팬 전력 증가','w',.35],['급기 풍량 감소','q',.65],['교체 한계 450 Pa 도달']],
+ [['급기 풍량 감소','q',.12],['팬 전력 저하','w',.35],['실간 차압 저하','rp',.65],['실간 차압 10 Pa 도달']],
+ [['실간 차압 저하','rp',.12],['급기 풍량 감소','q',.4],['공기 역류 위험 증가','rp',.7],['실간 차압 10 Pa 도달']],
+ [['냉수 밸브 더 열림','v',.12],['냉각 여유 감소','v',.5],['실내 습도 상승','rh',.4],['습도 60% 도달']]],
+wfi:[[['RO 막 차압 상승','ro',.12],['전도도 상승','c',.4],['막 여유 감소','ro',.7],['막 차압 2.5 bar 도달']],
+ [['공급 압력 저하','p',.12],['순환 유속 저하','q',.4],['물 정체 위험 증가','q',.7],['유속 1.0 m/s 도달']],
+ [['스팀 밸브 더 열림','v',.12],['가열 여유 감소','v',.5],['루프 온도 저하','t',.4],['70℃ 이탈']],
+ [['전도도 상승','c',.12],['TOC 상승','toc',.4],['수질 여유 감소','c',.7],['전도도 2.7 µS/cm 도달']]],
+lyo:[[['조절밸브가 닫힘','b',.12],['압력 조절 여유 감소','b',.5],['챔버 압력 상승','p',.4],['20 Pa 이탈']],
+ [['펌프 전류 상승','i',.12],['압력 조절 여유 감소','b',.45],['챔버 압력 상승','p',.4],['20 Pa 이탈']],
+ [['콘덴서 온도 상승','ct',.12],['조절밸브가 닫힘','b',.45],['챔버 압력 상승','p',.4],['콘덴서 -50℃ 도달']],
+ [['열매체 유량 감소','q',.12],['선반 온도 상승','st',.4],['제품 온도 상승 위험','st',.7],['선반 -17℃ 도달']]],
+bio:[[['배기 압력 상승','hp',.12],['산소 공급 감소','o',.45],['배기 여유 감소','hp',.7],['배기 압력 20 kPa 도달']],
+ [['산소 공급량 증가','o',.12],['공급 여유 감소','o',.5],['용존산소 저하','do',.4],['DO 25% 이탈']],
+ [['교반기 전류 상승','i',.12],['마찰 계속 증가','i',.45],['교반 여유 감소','i',.7],['전류 7.5 A 도달']],
+ [['pH 편차 발생','ph',.12],['염기 과다 투입','na',.4],['실제 pH 이탈 위험','ph',.7],['편차 0.15 도달']]]};
+/* ── 계통도 도우미 ── */
+function T(x,y,t,c=''){return `<text x="${x}" y="${y}" class="${c}">${t}</text>`}
+function val(k,x,y){return `<text x="${x}" y="${y}" class="v" data-v="${k}"></text>`}
+function B(id,x,y,w,h,t){return `<g class="p" data-p="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/>${T(x+w/2,y+(h>90?32:h/2+5),t)}</g>`}
+function C(id,x,y,r,t){return `<g class="p" data-p="${id}"><circle cx="${x}" cy="${y}" r="${r}"/>${T(x,y+5,t)}</g>`}
+function V(id,x,y,t){return `<g class="p" data-p="${id}"><polygon points="${x-18},${y-13} ${x+18},${y+13} ${x+18},${y-13} ${x-18},${y+13}"/>${T(x,y+32,t,'n')}</g>`}
+function pipe(...d){return `<g class="pipe" data-p="pipe">${d.map(p=>`<path d="${p}"/><path d="${p}"/>`).join('')}</g>`}
+
+/* ── 시뮬레이션과 진단 ── */
+const N=120,LIFE=90,$=i=>document.getElementById(i);
+const rnd=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.4;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const NAMES=['정상','주의','위험'];
+function reset(y,i,p=0){
+  y.scn=i;y.p=0;y.rec=false;y.tick=0;y.det=null;y.hit=false;y.stg=-1;y.ds=0;y.est=[];y.lvl=0;y.top=-1;y.rul=null;y.sev=0;
+  y.last=i<0?y.f[0]:y.f[i];y.h=Object.fromEntries(y.S.map(s=>[s.k,[]]));y.sel=i<0?y.S[0].k:y.f[i].lim;
+  const keep=y.scn;y.scn=-1;for(let j=0;j<N;j++)step(y);y.scn=keep;
+  if(i>=0)for(let j=0;j<p*LIFE;j++)step(y);
 }
-function step(){
-  t++;const d=target();
-  const v={in:BASE.in+d.in+rnd(.5),out:BASE.out+d.out+rnd(.6),hs:BASE.hs+d.hs+rnd(.7),fl:Math.max(.05,BASE.fl+d.fl+rnd(.18)),pr:Math.max(.2,BASE.pr+d.pr+rnd(.6))};
-  for(const k in v){H[k].push(v[k]);H[k].shift();}
-  const k=S==='normal'?0:Math.min(1,t/240);
-  const health=Math.max(20,98-45*(1-Math.exp(-3*k))+rnd(.6));H.health.push(health);H.health.shift();
-  render(v,d,k,health);
+const perTick=y=>y.last.T/LIFE;               // 화면 1초가 나타내는 시간(h)
+function step(y){
+  y.tick++;
+  if(y.rec){y.p*=.82;if(y.p<.01){y.p=0;y.rec=false;y.scn=-1}}
+  else if(y.scn>=0)y.p=Math.min(1.03,y.p+1/LIFE);
+  const f=y.scn>=0?y.f[y.scn]:null;
+  for(const s of y.S){const a=y.h[s.k];a.push(s.base+(f?.d[s.k]||0)*Math.pow(y.p,s.lag)+rnd()*s.noise);if(a.length>N)a.shift()}
+  diagnose(y);
 }
-function probs(k){
-  const q=S==='normal'?0:0.96*(1-Math.exp(-4*k));const p={normal:1-q,clog:0,leak:0,load:0,fan:0};
-  if(S!=='normal'){p[S]=q;}
-  const out=CAUSES.map(([id,n])=>[id,n,p[id]]);return out;
+const mean=a=>a.reduce((x,z)=>x+z,0)/a.length;
+const now=(y,k,n=5)=>mean(y.h[k].slice(-n));
+function diagnose(y){
+  const z=y.key.map(s=>(now(y,s.k)-s.base)/s.sc),dot=(a,b)=>a.reduce((x,v,i)=>x+v*b[i],0),sg=.085;
+  const fit=y.f.map(f=>{const q=clamp(dot(z,f.v)/dot(f.v,f.v),0,1.2);return{q,r:Math.hypot(...z.map((v,i)=>v-q*f.v[i]))}});
+  const w=[4*Math.exp(-dot(z,z)/(2*sg*sg)),...fit.map(o=>Math.exp(-o.r*o.r/(2*sg*sg)))];
+  const tot=w.reduce((a,b)=>a+b,0)+.03;y.pr=w.map(v=>v/tot);
+  let t=0;y.pr.forEach((v,i)=>{if(v>y.pr[t])t=i});t--;
+  const sev=t<0?0:fit[t].q;
+  y.sev=sev;y.est.push(sev);if(y.est.length>24)y.est.shift();
+  const was=y.lvl,wasTop=y.top;
+  const L=t>=0&&y.S.find(s=>s.k===y.f[t].lim);
+  const over=L&&(L.lim>L.base?now(y,L.k)>=L.lim:now(y,L.k)<=L.lim);
+  const on=t>=0&&y.pr[t+1]>.6&&sev>.12;
+  y.lvl=!on?0:(sev>=.75||over)?2:1;y.top=on?t:-1;y.over=!!(on&&over);y.rul=null;
+  if(on){
+    const e=y.est.filter(v=>v>.05),m=e.length,mx=(m-1)/2,my=mean(e);
+    const sl=e.reduce((a,v,i)=>a+(i-mx)*(v-my),0)/(m*(m*m-1)/12||1);
+    if(!y.rec&&sl>.002)y.rul=Math.max(0,(1-sev)/sl)*perTick(y);
+    if(wasTop!==t)y.stg=0;
+    const S=y.f[t].st;
+    while(y.stg<S.length-2){const [,k,q]=S[y.stg+1],b=y.S.find(s=>s.k===k);if((now(y,k)-b.base)/y.f[t].d[k]>=q)y.stg++;else break}
+    if(over)y.stg=S.length-1;
+    if(y.det===null){y.ds=y.stg;y.det=y.tick;y.lead=null;note(y,`${y.f[t].n} 의심, 원인 확률 ${pct(y.pr[t+1])}`)}
+    else if(wasTop>=0&&wasTop!==t)note(y,`예상 원인 변경: ${y.f[t].n}`);
+    if(was<2&&y.lvl===2&&!y.over)note(y,'위험 단계로 올라감');
+    if(over&&!y.hit){y.hit=true;y.lead=(y.tick-y.det)*perTick(y);note(y,`기존 경보선 도달. 0ERROR는 ${dur(y.lead)} 전에 감지`)}
+  }else if(was&&y.det!==null&&(y.rec||y.p===0)){note(y,'정상 범위로 회복');y.det=null;y.hit=false}
 }
-function render(v,d,k,health){
-  const st=S==='normal'||k<0.25?'ok':k<0.85?'warn':'crit';
-  $('status').className='p status s-'+st;
-  $('stTxt').textContent=st==='ok'?'정상':st==='warn'?'주의':'위험';
-  const pr=probs(k);const top=pr.reduce((a,b)=>b[2]>a[2]?b:a);
-  $('cause').textContent=top[0]==='normal'?'이상 없음':top[1];
-  $('causeP').textContent=Math.round(top[2]*100)+'%';
-  if(S==='normal'||k<0.25){$('rul').textContent='—';$('rulTxt').textContent='한계 도달 예상 없음';$('rulBar').style.width='100%';$('rulBar').style.background='var(--ok)';}
-  else{const m=Math.max(1,Math.round(180*(1-k)+5));$('rul').textContent=m+'분';$('rulTxt').textContent=S==='clog'||S==='leak'?'유량 한계 0.4 L/min 도달 예상':'출구 냉각수 50℃ 이상 도달 예상';$('rulBar').style.width=Math.round(m/185*100)+'%';$('rulBar').style.background=st==='crit'?'var(--red)':'var(--amber)';
-    if(!alerted&&k>=0.3){alerted=true;$('tMsg').textContent='';$('tMsg').append(document.createTextNode('UNIT 01 '));const s=document.createElement('strong');s.textContent=top[1]+' '+Math.round(top[2]*100)+'%';$('tMsg').append(s,document.createTextNode(' · 한계 도달 약 '+m+'분 전이에요. 지금 점검하면 멈추지 않아요.'));$('toast').classList.add('show');}}
-  const set=(id,val,unit,dv,dec)=>{const b=$(id);b.firstChild.textContent=val.toFixed(dec);};
-  set('kIn',v.in,'℃',d.in,1);set('kOut',v.out,'℃',d.out,1);set('kHs',v.hs,'℃',d.hs,1);set('kFl',v.fl,'L/min',d.fl,2);set('kPr',v.pr,'kPa',d.pr,1);
-  const dl=(id,x,dec)=>{const e=$(id);e.textContent='기준 대비 '+(x>=0?'+':'')+x.toFixed(dec);e.className=Math.abs(x)>(dec===2?.1:1)?'hot':'';};
-  dl('dIn',d.in,1);dl('dOut',d.out,1);dl('dHs',d.hs,1);dl('dFl',d.fl,2);dl('dPr',d.pr,1);
-  $('hsTxt').textContent=v.hs.toFixed(1)+'℃';
-  const fanOff=S==='fan';$('fanTxt').textContent=fanOff?'팬 OFF':'팬 ON';$('fanTxt').setAttribute('fill',fanOff?'#ff4a3d':'#2fd08f');
-  $('hsBox').setAttribute('stroke',st==='ok'?'#c9d3db':st==='warn'?'#f5a524':'#ff4a3d');
-  const msgs={normal:'냉각 계통 정상 순환 중',fan:'라디에이터 방열 저하 · 발열부 ',clog:'배관 막힘 의심 · 유량 감소 · 발열부 ',leak:'냉각수 누수 의심 · 압력 저하 · 발열부 ',load:'발열 과부하 · 발열부 '};
-  const lm=$('loopMsg');lm.textContent=S==='normal'||k<0.25?msgs.normal:msgs[S]+v.hs.toFixed(1)+'℃';lm.className='msg'+(S==='normal'||k<0.25?' ok':'');
-  const pe=$('prob');pe.textContent='';pr.forEach(([id,n,p])=>{const r=document.createElement('div');r.className='row'+(id===top[0]&&id!=='normal'?' top':'');const s=document.createElement('span');s.textContent=n;const bar=document.createElement('div');bar.className='bar';const f=document.createElement('div');f.style.width=Math.round(p*100)+'%';bar.append(f);const b=document.createElement('b');b.textContent=Math.round(p*100)+'%';r.append(s,bar,b);pe.append(r);});
-  $('hScore').textContent=Math.round(health)+'점';$('hScore').style.color=health>=80?'var(--ok)':health>=40?'var(--amber)':'var(--red)';
-  drawT();drawLine('cF',H.fl,0,1,[0,.2,.4,.6,.8,1],'#38e0cf',LIM.fl,'한계 0.4',2);drawLine('cP',H.pr,0,5,[0,1,2,3,4,5],'#a78bfa',LIM.pr,'한계 1.5',1);drawH();
+function note(y,m){y.log.unshift([new Date(),m]);y.log.length=Math.min(y.log.length,5)}
+const pct=v=>Math.round(v*100)+'%';
+function dur(h){if(h>=48)return Math.round(h/24)+'일';if(h>=10)return Math.round(h)+'시간';if(h>=1){const m=Math.round(h*6)*10,r=m%60;return Math.floor(m/60)+'시간'+(r?` ${r}분`:'')}return Math.max(1,Math.round(h*60))+'분'}
+const num=(s,v)=>{const r=Object.is(+v.toFixed(s.dec),-0)?0:+v.toFixed(s.dec);return r.toLocaleString('ko-KR',{minimumFractionDigits:s.dec,maximumFractionDigits:s.dec})};
+const health=y=>Math.round(clamp(100-85*(y.lvl?y.sev:0),5,100));
+const batchRisk=y=>y.lvl&&(y.over||(y.rul!==null&&y.rul<y.batch[1]));
+const rulText=y=>y.over?'한계 도달':y.rul===null?(y.lvl?'계산 중':'—'):'약 '+dur(y.rul);
+
+/* ── 초기화 ── */
+for(const y of SYS){
+  y.S=y.s.map(([k,n,u,dec,base,noise,lim,lag=1])=>({k,n,u,dec,base,noise,lim,lag}));
+  // 진단에는 바로 반응하는 센서만 쓰고, 센서별 최대 변화량으로 크기를 맞춘다
+  y.key=y.S.filter(s=>s.lag===1&&y.f.some(f=>f.d[s.k]));
+  for(const s of y.key)s.sc=Math.max(...y.f.map(f=>Math.abs(f.d[s.k]||0)));
+  y.f.forEach((f,i)=>f.st=ST[y.id][i]);
+  for(const f of y.f)f.v=y.key.map(s=>(f.d[s.k]||0)/s.sc);
+  y.log=[];reset(y,-1);
 }
-function axes(g,W,H,lo,hi,ticks,pad,dec){g.font='20px Pretendard, sans-serif';g.fillStyle='#8d9aa6';g.strokeStyle='#222b36';g.lineWidth=1;ticks.forEach(v=>{const y=H-pad-(v-lo)/(hi-lo)*(H-2*pad);g.beginPath();g.moveTo(60,y);g.lineTo(W-10,y);g.stroke();g.fillText(v.toFixed(dec),8,y+6);});}
-function path(g,arr,lo,hi,W,H,pad,col,lw){g.beginPath();arr.forEach((v,i)=>{const x=60+i*(W-70)/(arr.length-1);const y=H-pad-(v-lo)/(hi-lo)*(H-2*pad);i?g.lineTo(x,y):g.moveTo(x,y);});g.strokeStyle=col;g.lineWidth=lw;g.stroke();}
-function limit(g,v,lo,hi,W,H,pad,txt){const y=H-pad-(v-lo)/(hi-lo)*(H-2*pad);g.setLineDash([8,8]);g.strokeStyle='#d9483b';g.lineWidth=2;g.beginPath();g.moveTo(60,y);g.lineTo(W-10,y);g.stroke();g.setLineDash([]);g.fillStyle='#ff5a4d';g.font='20px Pretendard, sans-serif';g.textAlign='right';g.fillText(txt,W-12,y-8);g.textAlign='left';}
-function drawT(){const c=$('cT'),g=c.getContext('2d'),W=c.width,Hh=c.height,pad=24;g.clearRect(0,0,W,Hh);axes(g,W,Hh,28,55,[30,35,40,45,50,55],pad,0);limit(g,LIM.out,28,55,W,Hh,pad,'출구 한계 50');path(g,H.hs,28,55,W,Hh,pad,'#ff7a50',2.5);path(g,H.out,28,55,W,Hh,pad,'#ffd43b',2.5);path(g,H.in,28,55,W,Hh,pad,'#4aa3ff',2.5);
-  g.font='19px Pretendard, sans-serif';[['발열부','#ff7a50'],['출구','#ffd43b'],['입구','#4aa3ff']].forEach(([n,col],i)=>{const x=W-330+i*110;g.fillStyle=col;g.fillRect(x,Hh-20,26,4);g.fillStyle='#8d9aa6';g.fillText(n,x+32,Hh-12);});}
-function drawLine(id,arr,lo,hi,ticks,col,lim,lt,dec){const c=$(id),g=c.getContext('2d'),W=c.width,Hh=c.height,pad=24;g.clearRect(0,0,W,Hh);axes(g,W,Hh,lo,hi,ticks,pad,dec===2?1:0);limit(g,lim,lo,hi,W,Hh,pad,lt);g.globalAlpha=.35;path(g,arr,lo,hi,W,Hh,pad,col,1.5);g.globalAlpha=1;const sm=arr.map((v,i)=>{const s=arr.slice(Math.max(0,i-8),i+1);return s.reduce((a,b)=>a+b,0)/s.length;});path(g,sm,lo,hi,W,Hh,pad,col,3);}
-function drawH(){const c=$('cH'),g=c.getContext('2d'),W=c.width,Hh=c.height,pad=20;g.clearRect(0,0,W,Hh);const y=v=>Hh-pad-v/100*(Hh-2*pad);g.fillStyle='rgba(47,208,143,.07)';g.fillRect(60,y(100),W-70,y(80)-y(100));g.fillStyle='rgba(245,165,36,.07)';g.fillRect(60,y(80),W-70,y(25)-y(80));g.fillStyle='rgba(255,74,61,.08)';g.fillRect(60,y(25),W-70,y(0)-y(25));
-  axes(g,W,Hh,0,100,[0,25,50,80,100],pad,0);g.setLineDash([6,6]);g.strokeStyle='#2fd08f';g.beginPath();g.moveTo(60,y(80));g.lineTo(W-10,y(80));g.stroke();g.strokeStyle='#d9483b';g.beginPath();g.moveTo(60,y(25));g.lineTo(W-10,y(25));g.stroke();g.setLineDash([]);path(g,H.health,0,100,W,Hh,pad,'#f5a524',3);}
-document.querySelectorAll('.sc').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sc').forEach(x=>x.classList.toggle('on',x===b));S=b.dataset.s;t=0;alerted=false;$('toast').classList.remove('show');}));
-$('tOk').addEventListener('click',()=>$('toast').classList.remove('show'));
-let rows=0;const stamp=new Date();const fn='live_'+stamp.toISOString().slice(0,10).replace(/-/g,'')+'_'+stamp.toTimeString().slice(0,8).replace(/:/g,'')+'.csv';
-setInterval(()=>{const n=new Date();$('clock').textContent=n.toLocaleDateString('ko-KR')+' '+n.toLocaleTimeString('ko-KR',{hour12:false});rows++;$('file').textContent=fn+' · '+rows+'행 · '+(rows*0.072).toFixed(1)+' KB · 1 Hz';},1000);
-step();setInterval(step,200);
+
+/* ── 화면 ── */
+let view='plant',hover=null,paused=false,fast=false;
+$('tabs').innerHTML=[{id:'plant',n:'공장 전체'},...SYS].map(y=>`<a href="#${y.id}" id="t-${y.id}">${y.id==='plant'?'':'<i class="dot"></i>'}${y.n}</a>`).join('');
+const cur=()=>SYS.find(y=>y.id===view);
+function go(){
+  const h=location.hash.slice(1);view=SYS.some(y=>y.id===h)?h:'plant';hover=null;
+  for(const a of $('tabs').children){const on=a.id==='t-'+view;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){const b=$('tabs');b.scrollLeft=a.offsetLeft-b.offsetLeft-b.clientWidth/2+a.offsetWidth/2}}
+  $('plant').hidden=view!=='plant';$('detail').hidden=view==='plant';if(view!=='plant')build();paint();
+}
+function build(){
+  const y=cur();$('dn').textContent=y.n;$('ds').textContent=y.u;
+  $('scn').innerHTML='<span class="sub">데모 시나리오</span>'+['정상 운전',...y.f.map(f=>f.n)].map((n,i)=>`<button data-i="${i-1}">${n}</button>`).join('');
+  $('dia').innerHTML=diaSvg(y);
+  $('tiles').innerHTML=y.S.map(s=>`<button class="tile" data-k="${s.k}"><span>${s.n}</span><b><i style="font-style:normal"></i><small>${s.u}</small></b><em></em><svg viewBox="0 0 120 30" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#8fa0af" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></button>`).join('');
+}
+function paint(){
+  for(const y of SYS){const a=$('t-'+y.id);a.className='s'+y.lvl;a.title=NAMES[y.lvl]}
+  view==='plant'?paintPlant():paintUnit();
+}
+function paintPlant(){
+  const o=[...SYS].sort((a,b)=>b.lvl-a.lvl||(a.over?-1:a.rul??1e9)-(b.over?-1:b.rul??1e9)),bad=o.filter(y=>y.lvl);
+  $('sum').textContent=bad.length?`설비 ${SYS.length}대 중 ${bad.length}대를 점검해야 해요`:`설비 ${SYS.length}대가 모두 정상이에요`;
+  $('first').textContent=bad.length?`먼저 볼 설비: ${bad[0].n} · 가상 데이터`:'설비를 누르면 고장 시나리오를 실행할 수 있어요 · 가상 데이터';
+  if(!$('units').children.length)$('units').innerHTML=SYS.map(y=>`<a class="unit" id="u-${y.id}" href="#${y.id}"><div class="hd"><strong><i class="dot"></i>${y.n}</strong><b></b></div><div class="ln"><span class="sv"></span><b class="tm"></b></div><div class="mini"></div><div class="ln nx"><span></span></div><div class="duo"><div class="dia">${diaSvg(y)}</div><div><svg class="sig" role="img"></svg></div></div></a>`).join('');
+  if(!$('units').dataset.fit&&$('units').clientWidth){$('units').dataset.fit=1;for(const v of $('units').querySelectorAll('.dia svg')){const b=v.getBBox();if(b.width)v.setAttribute('viewBox',`${b.x-4} ${b.y-4} ${b.width+8} ${b.height+8}`)}}
+  for(const y of SYS){const e=$('u-'+y.id),q=c=>e.querySelector(c),f=y.lvl?y.f[y.top]:null,L=y.S.find(s=>s.k===(f||y.f[0]).lim);e.className='unit s'+y.lvl;
+    q('.hd b').textContent=f?`${NAMES[y.lvl]} · ${f.n}`:'정상';
+    q('.sv').innerHTML=`${L.n} <b>${num(L,now(y,L.k,2))}</b> / 경보 ${num(L,L.lim)}${L.u&&' '+L.u}`;
+    q('.tm').textContent=!f?'':y.over?'경보선 도달':y.rul===null?'계산 중':`${dur(y.rul)} 남음`;
+    q('.mini').innerHTML=(f||y.f[0]).st.map((_,j)=>`<i class="${!f?'':j===y.stg?'here':j<y.stg?'done':''}"></i>`).join('');
+    q('.nx span').innerHTML=!f?'진행 중인 고장이 없어요':`<b>${f.st[y.stg][0]}</b>${f.st[y.stg+1]?' → '+f.st[y.stg+1][0]:''}`;
+    paintDia(q('.dia'),y,f);paintSig(y,q('.sig'),0)}
+}
+function paintUnit(){
+  const y=cur(),f=y.top>=0?y.f[y.top]:null,L=f&&y.S.find(s=>s.k===f.lim);
+  $('spd').textContent=y.scn<0?'정상 운전 중':`화면 1초 = 실제 약 ${dur(perTick(y)*(fast?5:1))}`;
+  $('state').className='card a5 s'+y.lvl;$('st').textContent=NAMES[y.lvl];
+  $('cz').textContent=f?f.n:'이상 없음';$('cp').textContent=pct(y.pr[y.top+1]);
+  $('rul').textContent=rulText(y);
+  $('ruls').textContent=L?`${L.n} 한계 ${num(L,L.lim)}${L.u&&' '+L.u} 기준`:'한계 도달 예상 없음';
+  $('hs').textContent=health(y)+'점';$('hb').style.width=health(y)+'%';
+  for(const b of $('scn').querySelectorAll('button'))b.setAttribute('aria-pressed',+b.dataset.i===(y.rec?-1:y.scn));
+  const al=$('alert');al.hidden=!f||y.rec;al.className='alert s'+y.lvl;
+  if(f)$('amsg').innerHTML=y.over?`<b>${f.n}</b>으로 기존 경보선에 닿았어요.${y.lead?` 0ERROR는 <b>${dur(y.lead)} 전</b>에 먼저 알렸어요.`:''}`:`<b>${f.n}</b> 징후가 보여요. ${y.rul!==null?`기존 경보선까지 <b>약 ${dur(y.rul)}</b> 남았어요.`:'남은 시간을 계산하고 있어요.'}`;
+  $('dia').className='dia s'+y.lvl;
+  paintDia($('dia'),y,f);
+  $('dt').textContent=f?`계통도 · ${f.n} 의심 위치 표시`:'계통도 · 정상 운전 중';
+  for(const e of $('tiles').children){const s=y.S.find(s=>s.k===e.dataset.k),v=now(y,s.k,2),d=now(y,s.k)-s.base,x=y.lvl&&Math.abs(d)>s.noise*4;
+    e.setAttribute('aria-pressed',s.k===y.sel);e.querySelector('b i').textContent=num(s,v);
+    const m=e.querySelector('em');m.className=x?'x':'';m.textContent='기준 대비 '+(+d.toFixed(s.dec)>=0?'+':'')+num(s,d);
+    const a=y.h[s.k],r=Math.max(...a.map(q=>Math.abs(q-s.base)),s.noise*8);
+    e.querySelector('path').setAttribute('d','M'+a.map((q,i)=>`${i} ${(15-(q-s.base)/r*13).toFixed(1)}`).join('L'))}
+  $('pb').innerHTML=y.pr.map((v,i)=>`<div class="r ${i-1===y.top?'on s'+y.lvl:''}"${i-1===y.top?'':' style="--c:#6c7a87"'}><span>${i?y.f[i-1].n:'정상'}</span><div class="bar"><i style="width:${v*100}%"></i></div><span>${pct(v)}</span></div>`).join('');
+  if(f){const ev=y.key.map(s=>({s,d:now(y,s.k)-s.base})).sort((a,b)=>Math.abs(b.d/b.s.sc)-Math.abs(a.d/a.s.sc)).filter(e=>Math.abs(e.d)>e.s.noise*3).slice(0,3);
+    $('ev').textContent=ev.map(({s,d})=>`${s.n} ${d>0?'+':''}${num(s,d)}${s.u}`).join(', ')+' 변화가 이 고장의 패턴과 맞아요.';$('ac').innerHTML=f.a.map(t=>`<li>${t}</li>`).join('')}
+  else{$('ev').textContent='모든 센서가 평소 범위 안에 있어요. 지금 할 조치는 없어요.';$('ac').innerHTML=''}
+  $('bt').innerHTML=`<b>${y.batch[0]}</b><br>${y.id==='cold'?'출하':'종료'}까지 ${dur(y.batch[1])}. `+(!f?'설비로 인한 위험이 없어요.':batchRisk(y)?`<b style="color:var(--bad)">그 전에 한계에 닿을 수 있어 지금 점검이 필요해요.</b>`:y.rul===null?'영향을 계산하고 있어요.':'그 뒤로 정비를 미뤄도 되는 추세예요.');
+  $('log').innerHTML=y.log.length?y.log.map(([d,m])=>`<li><span>${[d.getHours(),d.getMinutes(),d.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':')}</span>${m}</li>`).join(''):'<li style="display:block">아직 알림이 없어요.</li>';
+  paintFlow(y,f);draw();
+}
+function draw(){
+  drawSig();
+  const y=cur(),el=$('chart'),W=el.clientWidth,H=300;if(!y||!W)return;
+  const s=y.S.find(s=>s.k===y.sel),a=y.h[s.k],l=58,r=14,t=26,b=30;
+  $('ct').textContent=s.n+(s.u?` (${s.u})`:'')+' 추세';
+  let lo=Math.min(...a,s.base-s.noise*8),hi=Math.max(...a,s.base+s.noise*8);if(s.lim!==null){lo=Math.min(lo,s.lim);hi=Math.max(hi,s.lim)}
+  const pad=(hi-lo)*.1;lo-=pad;hi+=pad;
+  const raw=(hi-lo)/4,m=10**Math.floor(Math.log10(raw)),q=[1,2,5,10].find(k=>k*m>=raw)*m,dc=Math.max(0,-Math.floor(Math.log10(q)+1e-9));
+  const X=i=>l+i/(N-1)*(W-l-r),Y=v=>t+(hi-v)/(hi-lo)*(H-t-b);let o='';
+  for(let v=Math.ceil(lo/q)*q;v<=hi;v+=q)o+=`<path d="M${l} ${Y(v)}H${W-r}" stroke="#1d2731"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${(Math.abs(v)<q/1e3?0:v).toLocaleString('ko-KR',{minimumFractionDigits:dc,maximumFractionDigits:dc})}</text>`;
+  if(s.lim!==null){const up=s.lim>s.base;o+=`<path d="M${l} ${Y(s.lim)}H${W-r}" stroke="#ff6257" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${l+6}" y="${Y(s.lim)+(up?-7:17)}" style="fill:#ff8d84">기존 경보선 ${num(s,s.lim)}</text>`}
+  const di=y.det===null?-1:N-1-(y.tick-y.det);
+  if(di>=0){const e=di>N*.6;o+=`<path d="M${X(di)} ${t-6}V${H-b}" stroke="#f5a524" stroke-width="1.5"/><text x="${X(di)+(e?-7:7)}" y="15" text-anchor="${e?'end':'start'}" style="fill:#f5a524;font-weight:600">0ERROR 감지</text>`}
+  o+=`<path d="M${a.map((v,i)=>`${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('L')}" fill="none" stroke="#36e0cc" stroke-width="2" stroke-linejoin="round"/>`;
+  const ago=n=>n<=0?'지금':dur(n*perTick(y))+' 전';
+  for(const i of [0,Math.round((N-1)/2),N-1])o+=`<text x="${X(i)}" y="${H-8}" text-anchor="${i===0?'start':i===N-1?'end':'middle'}">${ago(N-1-i)}</text>`;
+  if(hover!==null){const i=clamp(Math.round((hover-l)/(W-l-r)*(N-1)),0,N-1),tx=clamp(X(i),l+85,W-r-85);
+    o+=`<path d="M${X(i)} ${t}V${H-b}" stroke="#9aa8b5"/><circle cx="${X(i)}" cy="${Y(a[i])}" r="5" fill="#36e0cc" stroke="#111820" stroke-width="2"/><rect x="${tx-85}" y="0" width="170" height="24" rx="6" fill="#26313d"/><text x="${tx}" y="16" text-anchor="middle" style="fill:#eef3f7">${ago(N-1-i)} · ${num(s,a[i])}${s.u&&' '+s.u}</text>`}
+  el.innerHTML=o;el.setAttribute('aria-label',`${s.n} 추세, 현재 ${num(s,now(y,s.k,2))} ${s.u}`);
+}
+function diaSvg(y){return `<svg viewBox="0 0 420 245" role="img" aria-label="${y.n} 계통도">${y.svg()}</svg>`}
+function paintDia(el,y,f){
+  for(const g of el.querySelectorAll('[data-p]'))g.classList.toggle('hit',!!f&&g.dataset.p===f.part);
+  for(const t of el.querySelectorAll('[data-v]')){const s=y.S.find(s=>s.k===t.dataset.v);t.textContent=num(s,now(y,s.k,2))+(s.u==='℃'||s.u==='%'?'':' ')+s.u}
+}
+let ML=52,CP=false;   // 그래프 왼쪽 여백, 요약용 여부
+function paintSig(y,el,H,title){const W=el.clientWidth;CP=!H;ML=CP?4:52;H=H||el.clientHeight;if(!W||H<50)return'';const [t,g,n]=SIG[y.id](y,W,H);if(title)title.textContent=t;el.innerHTML=g;el.setAttribute('aria-label',t+'. '+n);return n}
+function paintFlow(y,f){
+  $('flowc').className='card a12 s'+y.lvl;$('flow').hidden=!f;$('fn').hidden=!!f;
+  $('fs').textContent=f?f.n:'';$('fn').textContent=y.scn>=0&&!y.rec?'변화를 지켜보는 중이에요. 징후가 뚜렷해지면 진행 단계를 보여드려요.':'이상이 없어요. 고장 시나리오를 누르면 고장이 어떤 순서로 번지는지 볼 수 있어요.';
+  if(!f)return;
+  $('flow').innerHTML=f.st.map(([n,k,q],i)=>{
+    const last=i===f.st.length-1,here=i===y.stg,pk=last?1:Math.pow(q,1/y.S.find(s=>s.k===k).lag),eta=y.rul!==null&&i>y.stg?y.rul*Math.max(0,pk-y.sev)/Math.max(.01,1-y.sev):null;
+    return `<li class="${here?'here':i<y.stg?'done':''}"${here?' aria-current="step"':''}><b>${n}</b><span>${here?'지금 여기':i<y.stg?'지나온 단계':eta!==null?(eta<perTick(y)?'곧':'약 '+dur(eta)+' 뒤'):'다음 단계'}</span>${i===y.ds?'<span class="tag">0ERROR가 알린 시점</span>':''}${last?'<span class="old">기존 경보가 울리는 시점</span>':''}</li>`}).join('');
+}
+/* ── 설비별 대표 그래프 ── */
+const tx=(x,y,t,a='start',c='',st='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}" style="${st}">${t}</text>`;
+const ln=(d,c,w=2,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" ${x}/>`;
+const pts=a=>'M'+a.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L');
+const TEAL='#36e0cc',GH='#7f8f9d',RED='#ff6257',DASH='stroke-dasharray="5 5"';
+const axis=(l,t,w,h,x0,x1,y0,y1,xs,ys,xf=v=>v,yf=v=>v)=>{const X=v=>l+(v-x0)/(x1-x0)*w,Y=v=>t+(y1-v)/(y1-y0)*h;
+  return{X,Y,g:ys.map(v=>ln(`M${l} ${Y(v)}H${l+w}`,'#1d2731',1)+tx(l-8,Y(v)+4,yf(v),'end')).join('')+xs.map(v=>tx(X(v),t+h+18,xf(v),'middle')).join('')}};
+/* R-134a 포화 물성: 절대압 MPa, 포화온도 ℃, 액체·기체 엔탈피 kJ/kg */
+const SAT=[[.1327,-20,173.6,386.6],[.2006,-10,186.7,392.7],[.2928,0,200,398.6],[.4146,10,213.6,404.3],[.5717,20,227.5,409.8],[.7702,30,241.7,414.8],[1.0166,40,256.4,419.4],[1.3179,50,271.6,423.4],[1.6818,60,287.5,426.6],[2.1168,70,304.3,428.7],[2.6332,80,322.4,429],[3.2442,90,342.9,425.4],[3.9724,100,373.3,407.7],[4.059,101,389.6,389.6]];
+function sat(p){let i=SAT.findIndex(r=>r[0]>=p);i=clamp(i,1,SAT.length-1);const a=SAT[i-1],b=SAT[i],k=Math.log(p/a[0])/Math.log(b[0]/a[0]);return[1,2,3].map(j=>a[j]+(b[j]-a[j])*k)}
+function cycle(ps,pd,sh){const e=ps+.101,c=pd+.101,[te,,hg]=sat(e),[,hf]=sat(c),h1=hg+.87*sh,w=.93*.0815*(te+273+sh)*10.1*((c/e)**.0991-1)/.7;return[[h1,e],[h1+w,c],[hf-6,c],[hf-6,e]]}
+const SIG={
+cooling(y,W,H){const w=W-ML-14,h=H-(CP?26:56),A=axis(ML,14,w,h,.3,1,1,5,[.4,.6,.8,1],[1,2,3,4,5]),n=N,P=[];
+  for(let i=4;i<n;i+=3)P.push([A.X(mean(y.h.q.slice(i-4,i+1))),A.Y(mean(y.h.p.slice(i-4,i+1)))]);
+  const q=now(y,'q'),p=now(y,'p'),out=((q-.78)/.07)**2+((p-2.9)/.42)**2>1;
+  return['유량-압력 운전점',A.g+tx(ML+w,H-4,'유량 (L/min)','end')+tx(ML,11,'압력 (kPa)')
+   +`<ellipse cx="${A.X(.78)}" cy="${A.Y(2.9)}" rx="${.07/.7*w}" ry="${.42/4*h}" fill="#2fd08c22" stroke="#2fd08c"/>`+tx(A.X(.78),A.Y(2.9)+.42/4*h+17,'정상 영역','middle','k')
+   +ln(`M${A.X(.4)} 14V${14+h}`,RED,1.5,DASH)+ln(`M${ML} ${A.Y(1.5)}H${ML+w}`,RED,1.5,DASH)+tx(ML+w,A.Y(1.5)-7,'압력 경보선','end','','fill:#ff8d84')
+   +tx(A.X(.4)+7,A.Y(4.25),'막히면 이쪽')+tx(A.X(.4)+7,A.Y(1.75),'새면 이쪽')
+   +ln(pts(P),TEAL,2,'opacity=".55"')+`<circle cx="${A.X(q)}" cy="${A.Y(p)}" r="7" fill="${TEAL}" stroke="#111820" stroke-width="2"/>`,
+   out?'운전점이 정상 영역을 벗어났어요.':y.lvl?'유량과 압력은 정상 영역이에요. 배관보다 열 쪽 문제일 가능성이 커요.':'운전점이 정상 영역 안에 있어요.']},
+cold(y,W,H){const w=W-ML-14,h=H-(CP?26:56),L=Math.log10,A=axis(ML,14,w,h,150,480,L(.1),L(5),[200,300,400],[.1,.2,.5,1,2,5].map(L),v=>v,v=>+(10**v).toFixed(1)),
+  M=(hh,p)=>[A.X(hh),A.Y(L(p))],b=cycle(.12,.97,6),c=cycle(now(y,'ps'),now(y,'pd'),now(y,'sh')),Q=c.map(p=>M(...p)),mid=(a,z)=>[(Q[a][0]+Q[z][0])/2,(Q[a][1]+Q[z][1])/2];
+  return['냉매 사이클 (P-h 선도)',A.g+tx(ML+w,H-4,'엔탈피 (kJ/kg)','end')+tx(ML,11,'절대압 (MPa)')
+   +ln(pts([...SAT.map(r=>M(r[2],r[0])),...[...SAT].reverse().map(r=>M(r[3],r[0]))]),'#56636f',1.5)
+   +ln(`M${ML} ${A.Y(L(1.701))}H${ML+w}`,RED,1.5,DASH)+tx(ML+w,A.Y(L(1.701))-7,'고압 경보선','end','','fill:#ff8d84')
+   +ln(pts(b.map(p=>M(...p)))+'Z',GH,1.5,DASH)+`<path d="${pts(Q)}Z" fill="${TEAL}18" stroke="${TEAL}" stroke-width="2.5" stroke-linejoin="round"/>`+Q.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${TEAL}"/>`).join('')
+   +tx(mid(1,2)[0],mid(1,2)[1]+18,'응축','middle','k')+tx(mid(3,0)[0],mid(3,0)[1]+18,'증발','middle','k')+tx(Q[2][0]-8,mid(2,3)[1]+4,'팽창','end','k')+tx(Math.max(Q[0][0],mid(0,1)[0])+12,mid(0,1)[1]+14,'압축','start','k'),
+   `회색 점선이 정상 사이클이에요. 현재 압축비 ${((now(y,'pd')+.101)/(now(y,'ps')+.101)).toFixed(1)}, 정상 ${(1.071/.221).toFixed(1)}. 엔탈피는 근사 계산이에요.`]},
+hvac(y,W,H){const k=now(y,'q')/12000,rp=now(y,'rp'),P=[30*k+rp,30*k,15*k,0],B=[45,30,15,0],nm=['충전실','준비실','전실','복도'],l=8,w=(W-16)/4,BB=CP?26:46,Y=v=>H-BB-6-v*(H-BB-58)/45;let o='';
+  B.forEach((v,i)=>{const x=l+i*w;o+=`<rect x="${x}" y="${Y(P[i])}" width="${w-3}" height="${H-BB-Y(P[i])}" rx="4" fill="${i?'#1d4a4b':'#23807a'}"/>`+ln(`M${x} ${Y(v)}H${x+w-3}`,GH,2,DASH)+tx(x+w/2,H-(CP?8:26),nm[i],'middle','k')+tx(x+w/2,H-8,i<3?`+${P[i].toFixed(0)} Pa`:'기준 0','middle')});
+  for(let i=0;i<3;i++){const d=P[i]-P[i+1],c=d<=10?RED:d<13?'#f5a524':TEAL,x=l+(i+1)*w,yy=Math.min(Y(P[i]),Y(B[i]))-26;
+    o+=ln(`M${x-22} ${yy+10}H${x+18}m-7 -6l7 6l-7 6`,c,2.5)+tx(x,yy,d.toFixed(1)+(CP?'':' Pa'),'middle','k',`fill:${c}`)}
+  return['방별 차압 계단',o,(rp<=10?'충전실과 준비실의 차압이 하한 10 Pa에 닿았어요. 바깥 공기가 들어올 위험이 있어요.':rp<13?'계단이 낮아져 공기를 밀어내는 힘이 약해지고 있어요.':'공기가 깨끗한 방에서 바깥쪽으로 흐르고 있어요.')+' 점선은 정상 높이, 준비실과 전실은 풍량으로 추정한 값이에요.']},
+wfi(y,W,H){const L=Math.log10,c=now(y,'c'),ro=8*(1+Math.max(0,now(y,'ro')-1.2)/1.3*.6),R=[['원수',250,250],[CP?'RO 후':'RO 통과 후',ro,8],[CP?'사용점':'사용점 (80℃)',c,1.2]],w=W-28,X=v=>8+(L(v)-L(.5))/(L(400)-L(.5))*w;let o='';
+  R.forEach(([n,v,b],i)=>{const bh=CP?clamp(H/3-26,6,24):26,t=(CP?14:26)+i*(CP?H/3:84);o+=tx(8,t,n,'start','k')+tx(W-20,t,`${v<10?v.toFixed(2):v.toFixed(0)} µS/cm`,'end','k')+`<rect x="8" y="${t+10}" width="${w}" height="${bh}" rx="4" fill="#1a242e"/><rect x="8" y="${t+10}" width="${X(v)-8}" height="${bh}" rx="4" fill="${i===2?(c>=2.7?RED:TEAL):'#2b7f7c'}"/>`+ln(`M${X(b)} ${t+6}V${t+bh+14}`,'#eef3f7',2)
+    +(i===2?ln(`M${X(2.7)} ${t+4}V${t+bh+16}`,RED,2,DASH)+tx(X(2.7)+6,t+56,'경보선 2.7','start','','fill:#ff8d84'):'')});
+  return['단계별 수질 (전도도)',o+tx(8,H-6,'막대가 짧을수록 깨끗한 물, 로그 눈금'),(c>1.5?'마지막 정제 단계에서 이온이 덜 걸러지고 있어요.':y.lvl?'수질은 아직 정상이에요. 순환이나 가열 쪽을 먼저 보세요.':'단계를 지날수록 물이 정상적으로 깨끗해지고 있어요.')+' 흰 선은 정상값, 원수와 RO 값은 예시예요.']},
+lyo(y,W,H){const l=ML,w=W-ML-14,h1=(H-(CP?46:70))*.56,h2=(H-(CP?46:70))*.44,NOW=29,RC=[[0,20],[6,-45],[10,-45],[13,-20],[45,-20],[52,25],[60,25]],
+  A=axis(l,22,w,h1,0,60,-80,40,[],[-80,-40,0,40]),t2=22+h1+26,D=axis(l,t2,w,h2,0,60,0,24,[0,15,30,45,60],[0,10,20],v=>v+'h'),dt=perTick(y);
+  const H2=k=>y.h[k].map((v,i)=>[NOW-(N-1-i)*dt,v]).filter(p=>p[0]>=13.2),g=(k,B)=>{const a=H2(k);return ln(pts([[13.2,a[0][1]],...a].map(p=>[B.X(p[0]),B.Y(p[1])])),TEAL)};
+  const ph=[[0,10,'동결'],[10,45,'1차 건조'],[45,60,'2차 건조']];
+  return['공정 레시피와 현재 위치',ph.map(([a,b,n],i)=>`<rect x="${A.X(a)}" y="22" width="${A.X(b)-A.X(a)}" height="${t2+h2-22}" fill="${i===1?'#36e0cc12':'none'}"/>`+tx((A.X(a)+A.X(b))/2,14,n,'middle',i===1?'k':'')).join('')+A.g+D.g
+   +ln(pts(RC.map(p=>[A.X(p[0]),A.Y(p[1])])),GH,1.5,DASH)+ln(pts([[13,-65],[60,-65]].map(p=>[A.X(p[0]),A.Y(p[1])])),GH,1.5,DASH)+ln(pts([[13,10],[60,10]].map(p=>[D.X(p[0]),D.Y(p[1])])),GH,1.5,DASH)
+   +ln(`M${l} ${D.Y(20)}H${l+w}`,RED,1.5,DASH)+tx(l+4,D.Y(20)+15,'경보선','start','','fill:#ff8d84')
+   +g('st',A)+g('ct',A)+g('p',D)+ln(`M${A.X(NOW)} 22V${t2+h2}`,'#eef3f7',1)
+   +tx(A.X(NOW)+6,A.Y(-20)-8,'선반 온도 ℃','start','k')+tx(A.X(NOW)+6,A.Y(-65)+(CP?15:-8),'콘덴서 온도 ℃','start','k')+tx(A.X(NOW)+6,D.Y(10)+(CP?-5:16),'챔버 압력 Pa','start','k')+tx(A.X(NOW)-6,34,'지금','end','k'),
+   '회색 점선은 목표 레시피, 청록선은 실제 측정값이에요. '+(y.lvl?'선이 점선에서 벌어지면 레시피를 벗어나고 있다는 뜻이에요.':'지금은 레시피대로 진행 중이에요.')]},
+bio(y,W,H){const f=y.top>=0?y.f[y.top]:null,a=f&&f.lim!=='do'?f.lim:'o',b=f&&f.lim!=='do'?({hp:'o',i:'do',ph:'na'})[f.lim]:'do',l=ML,w=W-ML-14,ph=(H-(CP?66:84))/2,dt=perTick(y)/24,NOW=9;
+  const gr=d=>1/(1+Math.exp(-(d-6)*.75)),G=(s,d)=>['o','na'].includes(s.k)?s.base*(.15+.85*gr(d)/gr(9)):s.base,BW={o:.14,na:2.2,do:3,hp:1,i:.22,ph:.012};let o='';
+  [a,b].forEach((k,j)=>{const s=y.S.find(s=>s.k===k),t=26+j*(ph+36),bw=BW[k],D=[...Array(57)].map((_,i)=>i/4),R=[];
+    for(let d=0;d<NOW-(N-1)*dt;d+=.1)R.push([d,G(s,d)+Math.sin(d*7)*bw*.25]);
+    y.h[k].forEach((v,i)=>{const d=NOW-(N-1-i)*dt;if(d>=0)R.push([d,G(s,d)+v-s.base])});
+    const all=[...R.map(p=>p[1]),...D.flatMap(d=>[G(s,d)-bw,G(s,d)+bw]),...(s.lim===null?[]:[s.lim])],lo=Math.min(0,...all),hi=Math.max(...all)*1.08,A=axis(l,t,w,ph,0,14,lo,hi,j?[0,3,6,9,14]:[],[0,hi/2,hi].map(v=>+v.toPrecision(2)),v=>v+'일');
+    o+=A.g+`<path d="${pts([...D.map(d=>[A.X(d),A.Y(G(s,d)+bw)]),...[...D].reverse().map(d=>[A.X(d),A.Y(G(s,d)-bw)])])}Z" fill="#7f8f9d40"/>`
+     +(s.lim===null?'':ln(`M${l} ${A.Y(s.lim)}H${l+w}`,RED,1.5,DASH)+tx(l+w,A.Y(s.lim)+(s.lim<s.base?15:-6),'경보선','end','','fill:#ff8d84'))
+     +ln(pts(R.map(p=>[A.X(p[0]),A.Y(p[1])])),TEAL)+`<circle cx="${A.X(NOW)}" cy="${A.Y(R[R.length-1][1])}" r="5" fill="${TEAL}" stroke="#111820" stroke-width="2"/>`+tx(l,t-9,s.n.split(' (온')[0]+(s.u?` (${s.u})`:''),'start','k')});
+  return['정상 배치 범위와 비교',o,'회색 띠가 정상 배치 범위, 청록선이 현재 배치예요. '+(f?`${f.n} 의심으로 관련 센서를 보여주고 있어요.`:'배양 9일차까지 정상 범위로 진행 중이에요.')]}
+};
+function drawSig(){const y=cur();if(y)$('gn').textContent=paintSig(y,$('sig'),300,$('gt'))}
+$('scn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const y=cur();y.log=[];reset(y,+b.dataset.i);paint()};
+$('tiles').onclick=e=>{const b=e.target.closest('.tile');if(b){cur().sel=b.dataset.k;paint()}};
+$('fix').onclick=()=>{const y=cur();y.rec=true;note(y,'정비 완료로 처리');paint()};
+$('allbad').onclick=()=>{[[1,.55],[1,.8],[1,.6],[3,.7],[0,.75],[1,.65]].forEach(([i,p],k)=>{SYS[k].log=[];reset(SYS[k],i,p)});paint()};
+$('allok').onclick=()=>{for(const y of SYS){y.log=[];reset(y,-1)}paint()};
+$('pause').onclick=e=>{paused=!paused;e.target.setAttribute('aria-pressed',paused);e.target.textContent=paused?'다시 재생':'일시정지'};
+$('fast').onclick=e=>{fast=!fast;e.target.setAttribute('aria-pressed',fast);paint()};
+$('chart').onpointermove=e=>{hover=e.clientX-$('chart').getBoundingClientRect().left;draw()};
+$('chart').onpointerleave=()=>{hover=null;draw()};
+addEventListener('hashchange',go);
+const ro=new ResizeObserver(()=>draw());ro.observe($('chart'));
+const ro2=new ResizeObserver(()=>{if(view==='plant')paint()});ro2.observe($('units'));
+const fit=()=>{const c=document.documentElement.style;c.setProperty('--vh',innerHeight+'px');c.setProperty('--hh',$('top').offsetHeight+'px')};
+const ro3=new ResizeObserver(fit);ro3.observe($('top'));addEventListener('resize',fit);fit();
+reset(SYS[2],0,.4);reset(SYS[1],2,.25);   // 첫 화면: 공조기 필터 막힘, 냉장창고 착상 진행 중
+go();
+setInterval(()=>{if(paused)return;for(let i=0;i<(fast?5:1);i++)SYS.forEach(step);paint()},1000);
 }
 </script>
 </body>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0ERROR | Coolant Loop Predictive Maintenance (MVP 데모)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable.min.css">
+<style>
+:root{--bg:#0b0f14;--panel:#121820;--line:#222b36;--text:#e8eef2;--mute:#8d9aa6;--amber:#f5a524;--red:#ff4a3d;--ok:#2fd08f;--teal:#38e0cf;--blue:#4aa3ff;--yel:#ffd43b;--org:#ff7a50;--vio:#a78bfa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1600px;margin:0 auto;padding:18px 22px 28px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.logo{font-weight:900;font-size:26px;letter-spacing:.02em}.logo b{color:var(--teal)}
+.ttl b{display:block;font-size:22px}.ttl span{color:var(--mute);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;color:var(--mute)}
+.meta b{color:var(--text);font-weight:700}
+.rec i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--red);margin-right:8px;animation:bk 1s infinite}
+.mon i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--ok);margin-right:8px}
+.mon b{color:var(--ok)}
+@keyframes bk{50%{opacity:.25}}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.ctrl span{color:var(--mute);font-size:14px;margin-right:4px}
+.sc{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:7px 14px;font-size:14px}
+.sc.on{border-color:var(--teal);color:var(--teal);background:rgba(56,224,207,.1)}
+.note{color:var(--mute);font-size:13px;margin-left:auto}
+.g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,.85fr);grid-template-rows:auto auto auto;gap:16px}
+@media(max-width:1200px){.g{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.p h3{margin:0 0 6px;font-size:15px;font-weight:500;color:var(--mute)}
+.status{grid-row:span 2}
+@media(max-width:1200px){.status{grid-row:auto}}
+.big{display:flex;align-items:center;gap:14px;font-size:64px;font-weight:900;line-height:1.1;margin:6px 0 14px}
+.big i{width:26px;height:26px;border-radius:50%}
+.s-ok .big{color:var(--ok)}.s-ok .big i{background:var(--ok)}
+.s-warn .big{color:var(--amber)}.s-warn .big i{background:var(--amber)}
+.s-crit .big{color:var(--red)}.s-crit .big i{background:var(--red);animation:bk .8s infinite}
+.cause{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:16px}
+.cause b{font-size:28px}.cause em{font-style:normal;font-weight:800;font-size:28px;color:var(--amber)}
+.rul{font-size:72px;font-weight:900;line-height:1.1;margin:8px 0 4px}
+.rulbar{height:12px;background:#2a3440;border-radius:2px;margin-top:22px;overflow:hidden}
+.rulbar div{height:100%;background:var(--amber);transition:width .5s}
+.kpis{grid-column:span 2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:14px 6px}
+@media(max-width:1200px){.kpis{grid-column:auto;grid-template-columns:repeat(3,minmax(0,1fr))}}
+.kpis>div{padding:4px 16px;border-right:1px solid var(--line)}.kpis>div:last-child{border:0}
+.kpis span{color:var(--mute);font-size:14px}
+.kpis b{display:block;font-size:40px;font-weight:800;letter-spacing:-.01em}
+.kpis b small{font-size:14px;color:var(--mute);font-weight:500;margin-left:6px}
+.kpis em{font-style:normal;font-size:13px;color:var(--mute)}
+.kpis em.hot{color:var(--amber)}
+canvas{width:100%;display:block}
+.loop svg{width:100%;height:auto}
+.loop .msg{text-align:center;color:var(--amber);font-weight:700;margin-top:4px;min-height:22px}
+.loop .msg.ok{color:var(--ok)}
+.prob .row{display:grid;grid-template-columns:110px 1fr 52px;gap:14px;align-items:center;padding:12px 0}
+.prob .bar{height:12px;background:#2a3440}.prob .bar div{height:100%;background:#4b5663;transition:width .5s}
+.prob .row.top span{color:var(--text);font-weight:700}.prob .row.top .bar div{background:var(--amber)}.prob .row.top b{color:var(--amber)}
+.prob span{color:var(--mute)}.prob b{text-align:right;font-weight:600}
+.health{display:flex;justify-content:space-between;align-items:baseline}
+.health b{font-size:40px;font-weight:900;color:var(--amber)}
+.bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1200px){.bottom{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:760px){.bottom{grid-template-columns:minmax(0,1fr)}}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:#56626e;font-size:12.5px;margin-top:12px}
+.toast{position:fixed;right:20px;bottom:20px;width:340px;max-width:calc(100vw - 32px);background:#1a222c;border:2px solid var(--amber);border-radius:16px;padding:14px 16px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:translateY(160%);transition:transform .5s cubic-bezier(.2,.8,.2,1);z-index:9}
+.toast.show{transform:none}
+.toast .h{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}.toast .h b{color:var(--teal)}
+.toast p{margin:6px 0 0}.toast strong{color:var(--amber)}
+.toast button{margin-top:10px;background:var(--teal);color:#062a27;border:0;border-radius:8px;padding:7px 12px;font-weight:700}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis>div{border:0;padding:8px 10px}.kpis b{font-size:30px}.big{font-size:48px}.rul{font-size:54px}.ttl b{font-size:18px}.meta{gap:10px}.wrap{padding:14px}}
+@media(prefers-reduced-motion:reduce){.rec i,.s-crit .big i{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="logo"><b>0</b>ERROR</div><div class="ttl"><b>Coolant Loop Predictive Maintenance</b><span>냉각 계통 이상 진단 · 잔여 수명 예측</span></div></div>
+  <div class="meta">
+    <div><span class="rec"><i></i><b>REC</b> 데이터 기록 중</span><br><span id="file"></span></div>
+    <div><span class="mon"><i></i><b>실시간 모니터링</b></span> <b id="clock"></b><br>UNIT 01 · Liquid Cooling Loop</div>
+  </div>
+</header>
+
+<div class="ctrl" role="group" aria-label="데모 시나리오">
+  <span>데모 시나리오</span>
+  <button class="sc on" data-s="normal">정상 운전</button>
+  <button class="sc" data-s="fan">방열성능 저하 (팬 OFF)</button>
+  <button class="sc" data-s="clog">배관 막힘</button>
+  <button class="sc" data-s="leak">냉각수 누수</button>
+  <button class="sc" data-s="load">발열 과부하</button>
+  <span class="note">체험용 데모 · 실제 시험대 데이터 패턴을 바탕으로 한 가상 데이터</span>
+</div>
+
+<div class="g">
+  <section class="p status s-ok" id="status">
+    <h3>설비 상태</h3>
+    <div class="big"><i></i><span id="stTxt">정상</span></div>
+    <div class="cause"><div><h3>예상 원인</h3><b id="cause">이상 없음</b></div><em id="causeP"></em></div>
+    <h3 style="margin-top:18px">잔여 수명</h3>
+    <div class="rul" id="rul">—</div>
+    <div style="color:var(--mute)" id="rulTxt">한계 도달 예상 없음</div>
+    <div class="rulbar"><div id="rulBar" style="width:100%;background:var(--ok)"></div></div>
+  </section>
+
+  <section class="p kpis">
+    <div><span>입구 온도</span><b id="kIn">0<small>℃</small></b><em id="dIn"></em></div>
+    <div><span>출구 온도</span><b id="kOut">0<small>℃</small></b><em id="dOut"></em></div>
+    <div><span>발열부 온도</span><b id="kHs">0<small>℃</small></b><em id="dHs"></em></div>
+    <div><span>유량</span><b id="kFl">0<small>L/min</small></b><em id="dFl"></em></div>
+    <div><span>압력</span><b id="kPr">0<small>kPa</small></b><em id="dPr"></em></div>
+  </section>
+
+  <section class="p"><h3>온도 추세 ℃</h3><canvas id="cT" width="900" height="380" aria-label="입구, 출구, 발열부 온도 추세"></canvas></section>
+
+  <section class="p loop"><h3>냉각 계통</h3>
+    <svg viewBox="0 0 440 260" aria-label="펌프, 밸브, 발열부, 라디에이터로 이루어진 냉각 계통도">
+      <path d="M60 60 H380 V230 H60 Z" fill="none" stroke="#5b6672" stroke-width="5"/>
+      <path id="flowp" d="M60 60 H380 V230 H60 Z" fill="none" stroke="#38e0cf" stroke-width="3" stroke-dasharray="6 14"><animate id="flowA" attributeName="stroke-dashoffset" from="0" to="-40" dur="1s" repeatCount="indefinite"/></path>
+      <circle cx="60" cy="145" r="24" fill="#121820" stroke="#c9d3db" stroke-width="3"/><text x="60" y="151" text-anchor="middle" fill="#e8eef2" font-size="18" font-weight="700">P</text><text x="96" y="150" fill="#8d9aa6" font-size="14">펌프</text>
+      <path d="M120 46 L150 60 L120 74 Z M180 46 L150 60 L180 74 Z" fill="#121820" stroke="#c9d3db" stroke-width="3"/><text x="150" y="34" text-anchor="middle" fill="#8d9aa6" font-size="14">밸브</text>
+      <rect x="230" y="36" width="90" height="48" fill="#2a1414" stroke="#c9d3db" stroke-width="3" id="hsBox"/><text x="275" y="66" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" id="hsTxt">0℃</text><text x="275" y="24" text-anchor="middle" fill="#8d9aa6" font-size="14">발열부</text>
+      <g id="rad"><rect x="356" y="110" width="48" height="80" fill="#f5a524" opacity=".9"/><path d="M362 124h36M362 136h36M362 148h36M362 160h36M362 172h36" stroke="#7a4f00" stroke-width="2"/></g>
+      <text x="340" y="140" text-anchor="end" fill="#8d9aa6" font-size="14">라디에이터</text>
+      <text x="340" y="160" text-anchor="end" font-size="14" font-weight="700" id="fanTxt" fill="#2fd08f">팬 ON</text>
+    </svg>
+    <div class="msg ok" id="loopMsg">냉각 계통 정상 순환 중</div>
+  </section>
+
+  <section class="p prob" style="grid-column:1"><h3>고장 원인 확률</h3><div id="prob"></div></section>
+
+  <div class="bottom" style="grid-column:2/-1">
+    <section class="p"><h3>유량 L/min</h3><canvas id="cF" width="440" height="300" aria-label="유량 추세"></canvas></section>
+    <section class="p"><h3>압력 kPa</h3><canvas id="cP" width="440" height="300" aria-label="압력 추세"></canvas></section>
+    <section class="p"><div class="health"><h3>설비 건강 점수</h3><b id="hScore">100점</b></div><canvas id="cH" width="440" height="270" aria-label="설비 건강 점수 추세"></canvas></section>
+  </div>
+</div>
+<div class="foot"><span>RF classifier · RUL regressor + physics extrapolation · window 60s</span><span>0ERROR MVP 데모 · 실제 냉각 시험대 대시보드를 웹으로 옮긴 체험판</span></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><div class="h"><b>0ERROR 알림</b><span>방금</span></div><p id="tMsg"></p><button id="tOk">확인</button></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const BASE={in:32.6,out:37.4,hs:47.5,fl:0.78,pr:2.9};
+const LIM={out:50,fl:0.4,pr:1.5};
+const CAUSES=[['normal','정상'],['clog','배관 막힘'],['leak','냉각수 누수'],['load','발열 과부하'],['fan','방열성능 저하']];
+const N=300;let S='normal',t=0,alerted=false;
+const H={in:[],out:[],hs:[],fl:[],pr:[],health:[]};
+for(let i=0;i<N;i++){H.in.push(BASE.in);H.out.push(BASE.out);H.hs.push(BASE.hs);H.fl.push(BASE.fl);H.pr.push(BASE.pr);H.health.push(98);}
+const rnd=(a)=>(Math.random()-.5)*a;
+function target(){
+  const k=Math.min(1,t/240);
+  let d={in:0,out:0,hs:0,fl:0,pr:0};
+  if(S==='fan')d={in:3.2*k,out:3.2*k,hs:3.0*k,fl:0,pr:-0.4*k};
+  if(S==='clog')d={in:1.2*k,out:2.4*k,hs:3.2*k,fl:-0.32*k,pr:1.3*k};
+  if(S==='leak')d={in:1.5*k,out:2.6*k,hs:2.8*k,fl:-0.25*k,pr:-1.2*k};
+  if(S==='load')d={in:1.0*k,out:3.8*k,hs:5.5*k,fl:0,pr:0};
+  return d;
+}
+function step(){
+  t++;const d=target();
+  const v={in:BASE.in+d.in+rnd(.5),out:BASE.out+d.out+rnd(.6),hs:BASE.hs+d.hs+rnd(.7),fl:Math.max(.05,BASE.fl+d.fl+rnd(.18)),pr:Math.max(.2,BASE.pr+d.pr+rnd(.6))};
+  for(const k in v){H[k].push(v[k]);H[k].shift();}
+  const k=S==='normal'?0:Math.min(1,t/240);
+  const health=Math.max(20,98-45*(1-Math.exp(-3*k))+rnd(.6));H.health.push(health);H.health.shift();
+  render(v,d,k,health);
+}
+function probs(k){
+  const q=S==='normal'?0:0.96*(1-Math.exp(-4*k));const p={normal:1-q,clog:0,leak:0,load:0,fan:0};
+  if(S!=='normal'){p[S]=q;}
+  const out=CAUSES.map(([id,n])=>[id,n,p[id]]);return out;
+}
+function render(v,d,k,health){
+  const st=S==='normal'||k<0.25?'ok':k<0.85?'warn':'crit';
+  $('status').className='p status s-'+st;
+  $('stTxt').textContent=st==='ok'?'정상':st==='warn'?'주의':'위험';
+  const pr=probs(k);const top=pr.reduce((a,b)=>b[2]>a[2]?b:a);
+  $('cause').textContent=top[0]==='normal'?'이상 없음':top[1];
+  $('causeP').textContent=Math.round(top[2]*100)+'%';
+  if(S==='normal'||k<0.25){$('rul').textContent='—';$('rulTxt').textContent='한계 도달 예상 없음';$('rulBar').style.width='100%';$('rulBar').style.background='var(--ok)';}
+  else{const m=Math.max(1,Math.round(180*(1-k)+5));$('rul').textContent=m+'분';$('rulTxt').textContent=S==='clog'||S==='leak'?'유량 한계 0.4 L/min 도달 예상':'출구 냉각수 50℃ 이상 도달 예상';$('rulBar').style.width=Math.round(m/185*100)+'%';$('rulBar').style.background=st==='crit'?'var(--red)':'var(--amber)';
+    if(!alerted&&k>=0.3){alerted=true;$('tMsg').textContent='';$('tMsg').append(document.createTextNode('UNIT 01 '));const s=document.createElement('strong');s.textContent=top[1]+' '+Math.round(top[2]*100)+'%';$('tMsg').append(s,document.createTextNode(' · 한계 도달 약 '+m+'분 전이에요. 지금 점검하면 멈추지 않아요.'));$('toast').classList.add('show');}}
+  const set=(id,val,unit,dv,dec)=>{const b=$(id);b.firstChild.textContent=val.toFixed(dec);};
+  set('kIn',v.in,'℃',d.in,1);set('kOut',v.out,'℃',d.out,1);set('kHs',v.hs,'℃',d.hs,1);set('kFl',v.fl,'L/min',d.fl,2);set('kPr',v.pr,'kPa',d.pr,1);
+  const dl=(id,x,dec)=>{const e=$(id);e.textContent='기준 대비 '+(x>=0?'+':'')+x.toFixed(dec);e.className=Math.abs(x)>(dec===2?.1:1)?'hot':'';};
+  dl('dIn',d.in,1);dl('dOut',d.out,1);dl('dHs',d.hs,1);dl('dFl',d.fl,2);dl('dPr',d.pr,1);
+  $('hsTxt').textContent=v.hs.toFixed(1)+'℃';
+  const fanOff=S==='fan';$('fanTxt').textContent=fanOff?'팬 OFF':'팬 ON';$('fanTxt').setAttribute('fill',fanOff?'#ff4a3d':'#2fd08f');
+  $('hsBox').setAttribute('stroke',st==='ok'?'#c9d3db':st==='warn'?'#f5a524':'#ff4a3d');
+  const msgs={normal:'냉각 계통 정상 순환 중',fan:'라디에이터 방열 저하 · 발열부 ',clog:'배관 막힘 의심 · 유량 감소 · 발열부 ',leak:'냉각수 누수 의심 · 압력 저하 · 발열부 ',load:'발열 과부하 · 발열부 '};
+  const lm=$('loopMsg');lm.textContent=S==='normal'||k<0.25?msgs.normal:msgs[S]+v.hs.toFixed(1)+'℃';lm.className='msg'+(S==='normal'||k<0.25?' ok':'');
+  const pe=$('prob');pe.textContent='';pr.forEach(([id,n,p])=>{const r=document.createElement('div');r.className='row'+(id===top[0]&&id!=='normal'?' top':'');const s=document.createElement('span');s.textContent=n;const bar=document.createElement('div');bar.className='bar';const f=document.createElement('div');f.style.width=Math.round(p*100)+'%';bar.append(f);const b=document.createElement('b');b.textContent=Math.round(p*100)+'%';r.append(s,bar,b);pe.append(r);});
+  $('hScore').textContent=Math.round(health)+'점';$('hScore').style.color=health>=80?'var(--ok)':health>=40?'var(--amber)':'var(--red)';
+  drawT();drawLine('cF',H.fl,0,1,[0,.2,.4,.6,.8,1],'#38e0cf',LIM.fl,'한계 0.4',2);drawLine('cP',H.pr,0,5,[0,1,2,3,4,5],'#a78bfa',LIM.pr,'한계 1.5',1);drawH();
+}
+function axes(g,W,H,lo,hi,ticks,pad,dec){g.font='20px Pretendard, sans-serif';g.fillStyle='#8d9aa6';g.strokeStyle='#222b36';g.lineWidth=1;ticks.forEach(v=>{const y=H-pad-(v-lo)/(hi-lo)*(H-2*pad);g.beginPath();g.moveTo(60,y);g.lineTo(W-10,y);g.stroke();g.fillText(v.toFixed(dec),8,y+6);});}
+function path(g,arr,lo,hi,W,H,pad,col,lw){g.beginPath();arr.forEach((v,i)=>{const x=60+i*(W-70)/(arr.length-1);const y=H-pad-(v-lo)/(hi-lo)*(H-2*pad);i?g.lineTo(x,y):g.moveTo(x,y);});g.strokeStyle=col;g.lineWidth=lw;g.stroke();}
+function limit(g,v,lo,hi,W,H,pad,txt){const y=H-pad-(v-lo)/(hi-lo)*(H-2*pad);g.setLineDash([8,8]);g.strokeStyle='#d9483b';g.lineWidth=2;g.beginPath();g.moveTo(60,y);g.lineTo(W-10,y);g.stroke();g.setLineDash([]);g.fillStyle='#ff5a4d';g.font='20px Pretendard, sans-serif';g.textAlign='right';g.fillText(txt,W-12,y-8);g.textAlign='left';}
+function drawT(){const c=$('cT'),g=c.getContext('2d'),W=c.width,Hh=c.height,pad=24;g.clearRect(0,0,W,Hh);axes(g,W,Hh,28,55,[30,35,40,45,50,55],pad,0);limit(g,LIM.out,28,55,W,Hh,pad,'출구 한계 50');path(g,H.hs,28,55,W,Hh,pad,'#ff7a50',2.5);path(g,H.out,28,55,W,Hh,pad,'#ffd43b',2.5);path(g,H.in,28,55,W,Hh,pad,'#4aa3ff',2.5);
+  g.font='19px Pretendard, sans-serif';[['발열부','#ff7a50'],['출구','#ffd43b'],['입구','#4aa3ff']].forEach(([n,col],i)=>{const x=W-330+i*110;g.fillStyle=col;g.fillRect(x,Hh-20,26,4);g.fillStyle='#8d9aa6';g.fillText(n,x+32,Hh-12);});}
+function drawLine(id,arr,lo,hi,ticks,col,lim,lt,dec){const c=$(id),g=c.getContext('2d'),W=c.width,Hh=c.height,pad=24;g.clearRect(0,0,W,Hh);axes(g,W,Hh,lo,hi,ticks,pad,dec===2?1:0);limit(g,lim,lo,hi,W,Hh,pad,lt);g.globalAlpha=.35;path(g,arr,lo,hi,W,Hh,pad,col,1.5);g.globalAlpha=1;const sm=arr.map((v,i)=>{const s=arr.slice(Math.max(0,i-8),i+1);return s.reduce((a,b)=>a+b,0)/s.length;});path(g,sm,lo,hi,W,Hh,pad,col,3);}
+function drawH(){const c=$('cH'),g=c.getContext('2d'),W=c.width,Hh=c.height,pad=20;g.clearRect(0,0,W,Hh);const y=v=>Hh-pad-v/100*(Hh-2*pad);g.fillStyle='rgba(47,208,143,.07)';g.fillRect(60,y(100),W-70,y(80)-y(100));g.fillStyle='rgba(245,165,36,.07)';g.fillRect(60,y(80),W-70,y(25)-y(80));g.fillStyle='rgba(255,74,61,.08)';g.fillRect(60,y(25),W-70,y(0)-y(25));
+  axes(g,W,Hh,0,100,[0,25,50,80,100],pad,0);g.setLineDash([6,6]);g.strokeStyle='#2fd08f';g.beginPath();g.moveTo(60,y(80));g.lineTo(W-10,y(80));g.stroke();g.strokeStyle='#d9483b';g.beginPath();g.moveTo(60,y(25));g.lineTo(W-10,y(25));g.stroke();g.setLineDash([]);path(g,H.health,0,100,W,Hh,pad,'#f5a524',3);}
+document.querySelectorAll('.sc').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sc').forEach(x=>x.classList.toggle('on',x===b));S=b.dataset.s;t=0;alerted=false;$('toast').classList.remove('show');}));
+$('tOk').addEventListener('click',()=>$('toast').classList.remove('show'));
+let rows=0;const stamp=new Date();const fn='live_'+stamp.toISOString().slice(0,10).replace(/-/g,'')+'_'+stamp.toTimeString().slice(0,8).replace(/:/g,'')+'.csv';
+setInterval(()=>{const n=new Date();$('clock').textContent=n.toLocaleDateString('ko-KR')+' '+n.toLocaleTimeString('ko-KR',{hour12:false});rows++;$('file').textContent=fn+' · '+rows+'행 · '+(rows*0.072).toFixed(1)+' KB · 1 Hz';},1000);
+step();setInterval(step,200);
+}
+</script>
+</body>
+</html>
