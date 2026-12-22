@@ -13,7 +13,7 @@ button{font:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .wrap{max-width:1600px;margin:0 auto;padding:18px 22px 28px}
 header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
-.brand{display:flex;align-items:center;gap:18px}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
 .logo{font-weight:900;font-size:26px;letter-spacing:.02em}.logo b{color:var(--teal)}
 .ttl b{display:block;font-size:22px}.ttl span{color:var(--mute);font-size:14px}
 .meta{display:flex;flex-wrap:wrap;gap:28px;font-size:14px;color:var(--mute)}
@@ -71,6 +71,7 @@ canvas{width:100%;display:block}
 .toast .h{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute)}.toast .h b{color:var(--teal)}
 .toast p{margin:6px 0 0}.toast strong{color:var(--amber)}
 .toast button{margin-top:10px;background:var(--teal);color:#062a27;border:0;border-radius:8px;padding:7px 12px;font-weight:700}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis>div{border:0;padding:8px 10px}.kpis b{font-size:30px}.big{font-size:48px}.rul{font-size:54px}.ttl b{font-size:18px}.meta{gap:10px}.wrap{padding:14px}}
 @media(prefers-reduced-motion:reduce){.rec i,.s-crit .big i{animation:none}.toast{transition:none}}
 </style>
 </head>
